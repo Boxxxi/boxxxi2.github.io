@@ -752,16 +752,15 @@ h1, h2, h3, h4 {
 
 .tech-item:nth-child(n+14) { --orbit-radius: 390px; --orbit-speed: 60s; }
 .tech-item:nth-child(14) { --orbit-delay: 0s; }
-.tech-item:nth-child(15) { --orbit-delay: -5.45s; }
-.tech-item:nth-child(16) { --orbit-delay: -10.91s; }
-.tech-item:nth-child(17) { --orbit-delay: -16.36s; }
-.tech-item:nth-child(18) { --orbit-delay: -21.82s; }
-.tech-item:nth-child(19) { --orbit-delay: -27.27s; }
-.tech-item:nth-child(20) { --orbit-delay: -32.73s; }
-.tech-item:nth-child(21) { --orbit-delay: -38.18s; }
-.tech-item:nth-child(22) { --orbit-delay: -43.64s; }
-.tech-item:nth-child(23) { --orbit-delay: -49.09s; }
-.tech-item:nth-child(24) { --orbit-delay: -54.55s; }
+.tech-item:nth-child(15) { --orbit-delay: -6s; }
+.tech-item:nth-child(16) { --orbit-delay: -12s; }
+.tech-item:nth-child(17) { --orbit-delay: -18s; }
+.tech-item:nth-child(18) { --orbit-delay: -24s; }
+.tech-item:nth-child(19) { --orbit-delay: -30s; }
+.tech-item:nth-child(20) { --orbit-delay: -36s; }
+.tech-item:nth-child(21) { --orbit-delay: -42s; }
+.tech-item:nth-child(22) { --orbit-delay: -48s; }
+.tech-item:nth-child(23) { --orbit-delay: -54s; }
 
 /* A soft, borderless spotlight gives every logo a consistent stage. */
 .tech-item::before {
@@ -3750,6 +3749,7 @@ button:focus-visible {
     .mission-route .year-markers {
         position: relative;
         top: auto;
+        height: auto;
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
@@ -3759,6 +3759,7 @@ button:focus-visible {
     .mission-route .year-marker,
     .mission-route .year-marker:hover,
     .mission-route .year-marker.active {
+        position: static;
         transform: none;
     }
 
