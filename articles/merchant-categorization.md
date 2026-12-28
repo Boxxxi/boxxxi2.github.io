@@ -228,7 +228,7 @@ min_samples = 50
 # Clustering results
 n_clusters = 29
 purity = 0.05
-silhouette_score = 0.20
+silhouette_score = 0.345
 noise_ratio = 28%
 ```
 
@@ -250,7 +250,7 @@ noise_ratio = 28%
 
 ## Conclusion
 
-The low **purity** and **silhouette** scores indicate presence of high impurity in the data. Similarly, **noise ratio** is also pretty high, showing that the model was not able to group many points into clusters.
+The low **purity** and modest **silhouette** scores indicate presence of high impurity in the data. Similarly, **noise ratio** is also pretty high, showing that the model was not able to group many points into clusters.
 
 The silver lining here is that the **WordClouds** show that clusters are interpretable. For improvement, clusters created on impurities can be used to systematically remove such data and clean input data for next iteration.
 

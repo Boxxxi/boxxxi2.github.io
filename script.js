@@ -481,11 +481,11 @@ class ExperienceDial {
             2021: {
                 title: "Data Scientist",
                 company: "FinBox.in",
-                period: "August 2021 - August 2024",
+                period: "August 2021 - July 2024",
                 description: `<ul><li>Led the redevelopment of DeviceConnect V2, improving predictor accuracy, configurability, and interpretability, while reducing maintenance costs by 40%.</li><li>Integrated 1,500+ alternative data features (BNPL, UPI, tax, investments, spending patterns) to refine credit behavior analysis, improving model performance by 4%.</li><li>Designed ML-based credit scoring models with an AUC of 74%, delivering the best-performing score across multiple lending portfolios for 2.5 years.</li><li>Optimized scoring API for 20+ models, cutting deployment time by 67% and reducing data product latency by 30%.</li><li>Developed early warning risk scores for FinBox CollectX, increasing successful client collections from 5% to 15%.</li><li>Automated workflows with Risk-Airflow & GitHub Actions, reducing product runtime by 30%.</li></ul>`
             },
             2020: {
-                title: "Quant Analyst Intern",
+                title: "Risk Analyst Intern",
                 company: "J.P. Morgan Services Pvt Ltd, Mumbai",
                 period: "May 2020 - July 2020",
                 description: `<ul><li>Analyzed trades responsible for outlier risks, designing a ranking metric that reduced portfolio risk by 2%.</li><li>Validated & fixed discrepancies in automated risk reports, improving accuracy by 43%.</li></ul>`
@@ -494,7 +494,7 @@ class ExperienceDial {
                 {
                     title: "Data Science Intern",
                     company: "Octro.inc",
-                    period: "May 2019 - June 2019",
+                    period: "May 2019 - July 2019",
                     description: `<ul><li>Built a probabilistic collusion detection algorithm for online card games, correctly identifying 83% of colluding players.</li><li>Implemented TrueSkill ranking to detect match-fixing across different win-rate groups.</li></ul>`
                 },
                 {

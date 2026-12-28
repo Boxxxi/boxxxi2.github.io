@@ -164,20 +164,18 @@ class ClassificationAgent:
 
 The Multi-Category SMS Classification system achieved exceptional results:
 
-- **91% overall accuracy** across 27 distinct categories
-- **94% accuracy** for primary message type classification
-- **89% accuracy** for account type classification
-- **87% accuracy** for subtype classification
+- **98%+ accuracy** across tasks: SMS type and subtype, account type and subtype, transaction type and transaction channel
+- **1M+ standardized SMS messages** used for training
 - **Real-time classification** with an average processing time of 15ms per message
 
 ### Performance Comparison
 
-| Method | Overall Accuracy | Processing Time | Memory Usage |
-|--------|------------------|----------------|--------------|
-| Traditional ML (Random Forest) | 78% | 25ms | Low |
-| CNN-based Classification | 83% | 22ms | Medium |
-| LSTM without Hierarchy | 85% | 30ms | High |
-| **Our Hierarchical LSTM** | **91%** | **15ms** | **Medium** |
+| Method | Processing Time | Memory Usage |
+|--------|----------------|--------------|
+| Traditional ML (Random Forest) | 25ms | Low |
+| CNN-based Classification | 22ms | Medium |
+| LSTM without Hierarchy | 30ms | High |
+| **Our Hierarchical LSTM** | **15ms** | **Medium** |
 
 ### Case Study: Financial SMS
 
@@ -185,7 +183,7 @@ The system was particularly effective for financial SMS messages, where it could
 
 1. Distinguish between 8 different financial message types
 2. Identify 12 different account types with high precision
-3. Correctly classify transaction subtypes with 92% accuracy
+3. Correctly classify transaction subtypes
 4. Extract and validate key entities like amounts, dates, and merchant names
 
 ## Deployment Architecture

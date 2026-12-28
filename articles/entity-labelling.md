@@ -2,7 +2,7 @@
 
 ## Introduction
 
-In the realm of financial data analysis, extracting and labeling entities from SMS messages presents a unique challenge. While traditional regex-based approaches can identify potential entities, determining their importance and proper labeling requires deeper contextual understanding. This article explores my project "Entity Label LLM," which combines the power of regex-based entity extraction with Claude-3.7's advanced language understanding capabilities to create a comprehensive financial entity labeling system.
+In the realm of financial data analysis, extracting and labeling entities from SMS messages presents a unique challenge. While traditional regex-based approaches can identify potential entities, determining their importance and proper labeling requires deeper contextual understanding. This article explores my project "Entity Label LLM," which combines the power of regex-based entity extraction with Gemini 2.5 Flash's advanced language understanding capabilities to create a comprehensive financial entity labeling system.
 
 ## The Challenge of Financial Entity Labeling
 
@@ -35,7 +35,7 @@ The system works through a multi-stage pipeline:
    - Providing additional context for entity labeling
 
 3. **LLM Processing**
-   - Feeding extracted entities and message context to Claude-3.7
+   - Feeding extracted entities and message context to Gemini 2.5 Flash
    - Analyzing entity importance and relationships
    - Generating appropriate labels for important entities
    - Filtering out irrelevant entities
@@ -47,7 +47,7 @@ The system works through a multi-stage pipeline:
 
 ### Technical Implementation
 
-The implementation uses a combination of Python, FastAPI, and Claude-3.7:
+The implementation uses a combination of Python, FastAPI, and Gemini 2.5 Flash:
 
 ```python
 def process_sms_message(message: str) -> dict:
@@ -68,7 +68,7 @@ def process_sms_message(message: str) -> dict:
     )
     
     # Step 4: Get LLM response
-    llm_response = get_claude_response(llm_prompt)
+    llm_response = get_gemini_response(llm_prompt)
     
     # Step 5: Process and structure output
     structured_output = process_llm_response(llm_response)
@@ -77,7 +77,7 @@ def process_sms_message(message: str) -> dict:
 
 def prepare_llm_prompt(message: str, entities: dict, category: str) -> str:
     '''
-    Prepares prompt for Claude-3.7
+    Prepares prompt for Gemini 2.5 Flash
     '''
     prompt = f"""
     Message: {message}
@@ -256,7 +256,7 @@ This approach not only improves entity extraction accuracy but also enables more
 
 ## References
 
-1. Anthropic. (2024). "Claude 3.5 Sonnet: Technical Report." Anthropic Research.
+1. Google. (2025). Gemini 2.5 Flash. Gemini API documentation.
 2. Vaswani, A., et al. (2017). "Attention Is All You Need." Advances in Neural Information Processing Systems, 30.
 3. Devlin, J., et al. (2019). "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding." NAACL-HLT.
 4. Brown, T., et al. (2020). "Language Models are Few-Shot Learners." Advances in Neural Information Processing Systems, 33.

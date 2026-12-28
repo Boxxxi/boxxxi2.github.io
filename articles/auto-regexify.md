@@ -175,7 +175,7 @@ The Auto-RegexIfy system achieved impressive results:
 
 - **99.4% resolution rate** on data previously extracted by traditional methods
 - **97% resolution rate** on previously unextracted data
-- **91% accuracy** in entity extraction across diverse SMS formats
+- **93% accuracy** in entity extraction across diverse SMS formats
 - **80% reduction** in the time required to develop new extraction patterns
 - **75% improvement** in handling edge cases and variations
 - Successfully processed messages in multiple languages and scripts
