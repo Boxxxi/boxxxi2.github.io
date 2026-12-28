@@ -169,7 +169,7 @@ class ExperienceDial {
                     this.updateTimelineLayout(true);
                     return;
                 }
-                this.travelToYear(year);
+                this.travelToYear(year, 1000);
             });
         });
     }
@@ -215,7 +215,7 @@ class ExperienceDial {
         this.travelToYear(this.yearsWithContent[nextIndex]);
     }
 
-    travelToYear(year) {
+    travelToYear(year, duration = 10000) {
         const targetIndex = this.yearsWithContent.indexOf(year);
         if (targetIndex < 0) return;
 
@@ -225,7 +225,6 @@ class ExperienceDial {
             : 0;
         const startProgress = this.rocketProgress;
         const startTime = performance.now();
-        const duration = 10000;
 
         const animate = now => {
             const elapsed = Math.min((now - startTime) / duration, 1);
