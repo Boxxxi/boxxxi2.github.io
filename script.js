@@ -385,6 +385,8 @@ class ExperienceDial {
     
         // Clear previous content
         this.contentContainer.innerHTML = '';
+        // Years with many entries use a two-column card so the timeline stays compact
+        this.contentContainer.classList.toggle('mission-card-wide', Array.isArray(experiences) && experiences.length > 2);
     
         // If we have multiple experiences for this year, display all of them
         if (Array.isArray(experiences)) {
@@ -446,23 +448,29 @@ class ExperienceDial {
         const experiences = {
             2026: [
                 {
+                    title: "Section Leader, Causal Inference",
+                    company: "Center for Data Science, New York University (NYU)",
+                    period: "September 2026 - December 2026",
+                    description: `<ul><li>Led weekly labs and office hours, and co-prepared the <a href="https://github.com/Boxxxi/CausalInferenceLab" target="_blank" rel="noopener noreferrer">Python lab notebooks</a>.</li><li>Covered experiments, regression, matching, instrumental variables, regression discontinuity and difference-in-differences.</li></ul>`
+                },
+                {
                     title: "Research Assistant",
                     company: "LS Lab, NYU (Prof. Zhana Vrangalova)",
                     period: "2026 - Present",
                     description: `<ul><li>Identified and removed bots from survey responses through a hybrid manual and ML-based review pipeline across 620 survey response and metadata variables.</li><li>Applied CatBoost, KNN, and HDBSCAN to classify responses as human or bot-generated, handling both feature-based and density-based signals.</li></ul>`
                 },
                 {
-                    title: "MS in Data Science — Spring 2026",
+                    title: "MS in Data Science — 2026",
                     company: "New York University (NYU)",
-                    period: "January 2026 - May 2026",
-                    description: `<ul><li><strong>Computational Cognitive Modelling</strong>: Replicated Dezfouli et al. adversarial RL framework and extended it with TinyRNN phase portrait analysis, revealing attractor inversion as the geometric mechanism behind adversarial manipulation of human decision-making.</li><li><strong>Machine Learning</strong>: Competed in BirdCLEF+ 2026 — multi-label wildlife species identification from Pantanal soundscapes using EfficientNet SED backbones and iterative pseudo-labeling.</li><li><strong>Build with Google AI Hackathon</strong>: Built NYC StreetFix — a multimodal AI agent powered by Gemini 2.5 Flash for automated 311 complaint filing across 17 languages via photo, voice, or text.</li></ul>`
+                    period: "January 2026 - December 2026",
+                    description: `<ul><li><strong>LanguageHighway</strong>: Tested whether a related language helps Qwen3-8B move from a low-resource language to English. Across 13 language pairs, no bridge clearly beat going straight to English.</li><li><strong>Computational Cognitive Modelling</strong>: Replicated Dezfouli et al. adversarial RL framework and extended it with TinyRNN phase portrait analysis, revealing attractor inversion as the geometric mechanism behind adversarial manipulation of human decision-making.</li><li><strong>Machine Learning</strong>: Competed in BirdCLEF+ 2026 — multi-label wildlife species identification from Pantanal soundscapes using EfficientNet SED backbones and iterative pseudo-labeling.</li><li><strong>Build with Google AI Hackathon</strong>: Built NYC StreetFix — a multimodal AI agent powered by Gemini 2.5 Flash for automated 311 complaint filing across 17 languages via photo, voice, or text.</li></ul>`
                 }
             ],
             2025: {
                 title: "MS in Data Science — Fall 2025",
                 company: "New York University (NYU)",
-                period: "August 2025 - Present",
-                description: `<ul><li>Pursuing Master of Science in Data Science with Industry concentration.</li><li><strong>Computer Vision</strong>: Built PhysVideoGenerator — a physics-aware text-to-video framework extending the Latte Latent Diffusion Transformer with physics-informed training objectives, evaluated using FID, SSIM, PSNR, and LPIPS.</li><li>Focusing on advanced machine learning, statistical modeling, and data engineering.</li></ul>`
+                period: "August 2025 - December 2025",
+                description: `<ul><li>Pursuing Master of Science in Data Science with Industry concentration.</li><li><strong>Computer Vision</strong>: Built PhysVideoGenerator — a physics-aware text-to-video framework that guides the Latte Latent Diffusion Transformer with predicted V-JEPA 2 features. Published as an <a href="https://arxiv.org/abs/2601.03665v1" target="_blank" rel="noopener noreferrer">arXiv preprint</a>.</li><li>Focusing on advanced machine learning, statistical modeling, and data engineering.</li></ul>`
             },
             2024: {
                 title: "Data Scientist II",

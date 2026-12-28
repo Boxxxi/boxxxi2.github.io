@@ -306,6 +306,18 @@ h1, h2, h3, h4 {
     padding: 0.5rem 0;
 }
 
+@media (min-width: 769px) and (max-width: 1140px) {
+    .nav-menu {
+        gap: clamp(0.7rem, 1.6vw, 1.5rem);
+    }
+
+    .nav-menu a {
+        font-size: clamp(0.68rem, 1.15vw, 0.8rem);
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+    }
+}
+
 .nav-menu a:hover {
     color: var(--accent);
 }
@@ -740,14 +752,16 @@ h1, h2, h3, h4 {
 
 .tech-item:nth-child(n+14) { --orbit-radius: 390px; --orbit-speed: 60s; }
 .tech-item:nth-child(14) { --orbit-delay: 0s; }
-.tech-item:nth-child(15) { --orbit-delay: -6.67s; }
-.tech-item:nth-child(16) { --orbit-delay: -13.33s; }
-.tech-item:nth-child(17) { --orbit-delay: -20s; }
-.tech-item:nth-child(18) { --orbit-delay: -26.67s; }
-.tech-item:nth-child(19) { --orbit-delay: -33.33s; }
-.tech-item:nth-child(20) { --orbit-delay: -40s; }
-.tech-item:nth-child(21) { --orbit-delay: -46.67s; }
-.tech-item:nth-child(22) { --orbit-delay: -53.33s; }
+.tech-item:nth-child(15) { --orbit-delay: -5.45s; }
+.tech-item:nth-child(16) { --orbit-delay: -10.91s; }
+.tech-item:nth-child(17) { --orbit-delay: -16.36s; }
+.tech-item:nth-child(18) { --orbit-delay: -21.82s; }
+.tech-item:nth-child(19) { --orbit-delay: -27.27s; }
+.tech-item:nth-child(20) { --orbit-delay: -32.73s; }
+.tech-item:nth-child(21) { --orbit-delay: -38.18s; }
+.tech-item:nth-child(22) { --orbit-delay: -43.64s; }
+.tech-item:nth-child(23) { --orbit-delay: -49.09s; }
+.tech-item:nth-child(24) { --orbit-delay: -54.55s; }
 
 /* A soft, borderless spotlight gives every logo a consistent stage. */
 .tech-item::before {
@@ -1297,6 +1311,43 @@ h1, h2, h3, h4 {
 .achievement-card:nth-child(8) { transition-delay: 0.8s; }
 .achievement-card:nth-child(9) { transition-delay: 0.9s; }
 .achievement-card:nth-child(10) { transition-delay: 1.0s; }
+
+/* =========================================================================
+   PUBLICATIONS
+   ========================================================================= */
+
+.publications {
+    padding: clamp(70px, 9vw, 120px) 0 0;
+    position: relative;
+}
+
+.publication-card {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    background: var(--card-aurora);
+    border: 1px solid var(--glass-border-top);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+}
+
+.publication-authors {
+    margin-bottom: 1rem;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+.publication-authors strong {
+    color: var(--text);
+    font-weight: 500;
+}
+
+.hero-description a,
+.experience-item .description a {
+    color: var(--accent);
+    text-underline-offset: 3px;
+}
 
 /* =========================================================================
    PROJECTS  —  glass cards with cursor-tracking glow
@@ -3614,6 +3665,26 @@ button:focus-visible {
     .mission-timeline-shell.timeline-card-below .mission-card-below {
         top: 150px;
         bottom: auto;
+    }
+}
+
+@media (min-width: 769px) {
+    .mission-card.experience-content.mission-card-wide {
+        left: 0;
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 2.5rem;
+        row-gap: 0.5rem;
+        align-items: start;
+    }
+
+    .mission-card-wide .experience-separator {
+        display: none;
+    }
+
+    .mission-card-wide .experience-item:last-child:nth-child(4n + 1) {
+        grid-column: 1 / -1;
     }
 }
 

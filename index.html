@@ -11,8 +11,18 @@
     <meta http-equiv="X-XSS-Protection" content="1; mode=block">
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
     
-    <title>Portfolio - Creative Developer and Data Scientist</title>
-    <link rel="stylesheet" href="styles.css?v=space-mission-6">
+    <title>Abhishek Bakshi | Data Scientist and NYU MS Data Science Student</title>
+    <meta name="description" content="Portfolio of Abhishek Bakshi, MS Data Science student at NYU and former Data Scientist II at FinBox. Projects in language models, computer vision, causal inference and credit risk.">
+    <link rel="canonical" href="https://boxxxi.github.io/boxxxi2.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://boxxxi.github.io/boxxxi2.github.io/">
+    <meta property="og:title" content="Abhishek Bakshi | Data Scientist and NYU MS Data Science Student">
+    <meta property="og:description" content="Projects and research in language models, computer vision, causal inference and credit risk.">
+    <meta property="og:image" content="https://boxxxi.github.io/boxxxi2.github.io/images/social-preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="styles.css?v=space-mission-7">
     <!-- Reversible post-Experience space theme: remove this line and space-sections.js to restore the previous design. -->
     <link rel="stylesheet" href="space-sections.css?v=13">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" crossorigin="anonymous">
@@ -39,6 +49,7 @@
                 <li><a href="#tech-stack">Tech Stack</a></li>
                 <li><a href="#experience">Experience</a></li>
                 <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#publications">Publications</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#daily-reading">Daily Reading</a></li>
                 <li><a href="#extras">Extras</a></li>
@@ -60,7 +71,7 @@
                         Hi, I’m <span class="gradient-text">Abhishek</span>
                     </h1>
                     <p class="hero-subtitle typewriter">
-                        NYU MS Data Science Student | Deep Learning Enthusiast
+                        NYU MS Data Science Student | LLMs &amp; Causal Inference
                     </p>
                     <div class="mission-container">
                         <p class="mission-text">
@@ -74,7 +85,7 @@
                             NLP frameworks and predictive credit scoring models.
                         </p>
                         <p class="hero-description">
-                            From deep neural networks to distributed data engineering pipelines, I specialize in transforming complex technical concepts into accessible, efficient solutions.
+                            At NYU, I research how language models handle low-resource languages, co-authored a <a href="#publications">paper on physics-aware video generation</a>, and taught weekly causal inference labs.
                         </p>
                     </div>
                     <div class="hero-cta">
@@ -96,7 +107,7 @@
         <div class="container">
             <div class="section-header">
                 <h2>Technical <span class="gradient-text">Stack</span></h2>
-                <p>Technologies I've worked with and mastered over the years</p>
+                <p>Technologies I've worked with over the years</p>
             </div>
             <div class="tech-slider">
                 <div class="solar-core" aria-hidden="true">
@@ -196,6 +207,14 @@
                     <div class="tech-item">
                         <img src="images/icons/icons8-css-logo.svg" alt="CSS" class="tech-icon">
                         <span>CSS</span>
+                    </div>
+                    <div class="tech-item">
+                        <img src="images/icons/vllm.svg" alt="vLLM" class="tech-icon">
+                        <span>vLLM</span>
+                    </div>
+                    <div class="tech-item">
+                        <img src="images/icons/slurm.svg" alt="Slurm" class="tech-icon">
+                        <span>Slurm</span>
                     </div>
                 </div>
             </div>
@@ -377,6 +396,41 @@
         </div>
     </section>
 
+    <!-- Publications Section -->
+    <section id="publications" class="publications">
+        <div class="container">
+            <div class="section-header">
+                <h2>Publications</h2>
+                <p>Research papers and technical reports</p>
+            </div>
+            <article class="publication-card">
+                <div class="project-meta">
+                    <span class="project-date">January 2026</span>
+                    <span class="project-read-time">arXiv preprint</span>
+                </div>
+                <h3 class="project-title">PhysVideoGenerator: Towards Physically Aware Video Generation via Latent Physics Guidance</h3>
+                <p class="publication-authors">Siddarth Nilol Kundur Satish, Devesh Jaiswal, Hongyu Chen, <strong>Abhishek Bakshi</strong></p>
+                <p class="project-excerpt">
+                    A proof of concept that trains a small network to predict V-JEPA 2 features from noisy video latents, then uses them to guide the Latte diffusion transformer.
+                </p>
+                <div class="project-links">
+                    <a href="https://arxiv.org/abs/2601.03665v1" class="project-link primary" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-file-lines"></i>
+                        Read Paper
+                    </a>
+                    <a href="https://github.com/NYUMSProjects/PhysVideoGenerator" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-github"></i>
+                        Code
+                    </a>
+                    <a href="article.html?article=articles/physics-video-generation.md" class="project-link">
+                        <i class="fas fa-book"></i>
+                        Article
+                    </a>
+                </div>
+            </article>
+        </div>
+    </section>
+
     <!-- Projects Section -->
     <section id="projects" class="projects">
         <div class="container">
@@ -387,7 +441,77 @@
             <div class="projects-grid">
                 <article class="project-card">
                     <div class="project-image">
-                        <img src="images/projects/bird_clef.png" alt="BirdCLEF 2026" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;">
+                        <img src="images/projects/language_highway.svg" alt="LanguageHighway" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;" loading="lazy">
+                        <div class="project-category">
+                            <span>LLM Research</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-date">December 2026</span>
+                            <span class="project-read-time">6 min read</span>
+                        </div>
+                        <h3 class="project-title">LanguageHighway: Can a Language Bridge?</h3>
+                        <p class="project-excerpt">
+                            Tests whether a related language helps an LLM get from a low-resource language to English. Across 13 language pairs, no bridge clearly beat going straight to English.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">PyTorch</span>
+                            <span class="tag">Qwen3</span>
+                            <span class="tag">LoRA</span>
+                            <span class="tag">In-Context Learning</span>
+                            <span class="tag">Slurm</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="article.html?article=articles/language-highway.md" class="project-link primary">
+                                <i class="fas fa-book"></i>
+                                Read Article
+                            </a>
+                            <a href="https://github.com/NYUMSProjects/LanguageHighway" class="project-link" target="_blank" rel="noopener noreferrer">
+                                <i class="fab fa-github"></i>
+                                Code
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="images/projects/hpc_llm_serve.svg" alt="Self-hosted LLM on NYU HPC" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;" loading="lazy">
+                        <div class="project-category">
+                            <span>LLM Infra</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-date">September 2026</span>
+                            <span class="project-read-time">Open source</span>
+                        </div>
+                        <h3 class="project-title">Self-Hosted LLM on NYU HPC</h3>
+                        <p class="project-excerpt">
+                            Scripts that serve a 14B reasoning model with vLLM on an NYU cluster GPU and connect it to the Aider coding assistant on a laptop over an SSH tunnel.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">vLLM</span>
+                            <span class="tag">Slurm</span>
+                            <span class="tag">Apptainer</span>
+                            <span class="tag">Bash</span>
+                            <span class="tag">DeepSeek-R1</span>
+                            <span class="tag">Aider</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/Boxxxi/nyu-hpc-llm-serve" class="project-link primary" target="_blank" rel="noopener noreferrer">
+                                <i class="fab fa-github"></i>
+                                View Code
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="images/projects/bird_clef.webp" alt="BirdCLEF 2026" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;" loading="lazy">
                         <div class="project-category">
                             <span>Audio ML</span>
                         </div>
@@ -420,7 +544,7 @@
 
                 <article class="project-card">
                     <div class="project-image">
-                        <img src="images/projects/attractor_inversion.png" alt="Adversarial Cognitive Manipulation" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;">
+                        <img src="images/projects/attractor_inversion.webp" alt="Adversarial Cognitive Manipulation" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;" loading="lazy">
                         <div class="project-category">
                             <span>Cognitive Science</span>
                         </div>
@@ -453,7 +577,7 @@
 
                 <article class="project-card">
                     <div class="project-image">
-                        <img src="images/projects/nyc_streetfix.png" alt="NYC StreetFix" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;">
+                        <img src="images/projects/nyc_streetfix.webp" alt="NYC StreetFix" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;" loading="lazy">
                         <div class="project-category">
                             <span>AI Agent</span>
                         </div>
@@ -486,7 +610,7 @@
 
                 <article class="project-card">
                     <div class="project-image">
-                        <img src="images/projects/phys_videogen.png" alt="Physics-Aware Video Generation" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;">
+                        <img src="images/projects/phys_videogen.webp" alt="Physics-Aware Video Generation" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;" loading="lazy">
                         <div class="project-category">
                             <span>Generative AI</span>
                         </div>
@@ -498,7 +622,7 @@
                         </div>
                         <h3 class="project-title">Physics-Aware Video Generation</h3>
                         <p class="project-excerpt">
-                            Extending the Latte Latent Diffusion Transformer with physics-informed training objectives to generate text-conditioned videos that respect real-world physical constraints.
+                            A proof of concept that guides the Latte Latent Diffusion Transformer with predicted V-JEPA 2 features, as a step towards text-to-video that respects real-world physics.
                         </p>
                         <div class="project-tags">
                             <span class="tag">Python</span>
@@ -513,13 +637,17 @@
                                 <i class="fas fa-book"></i>
                                 Read Article
                             </a>
+                            <a href="https://arxiv.org/abs/2601.03665v1" class="project-link" target="_blank" rel="noopener noreferrer">
+                                <i class="fas fa-file-lines"></i>
+                                Paper
+                            </a>
                         </div>
                     </div>
                 </article>
 
                 <article class="project-card">
                     <div class="project-image">
-                        <img src="images/projects/DALLE_entity_labelling.webp" alt="LLM Entity Labelling" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;">
+                        <img src="images/projects/DALLE_entity_labelling.webp" alt="LLM Entity Labelling" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;" loading="lazy">
                         <div class="project-category">
                             <span>NLP</span>
                         </div>
@@ -551,7 +679,7 @@
 
                 <article class="project-card">
                     <div class="project-image">
-                        <img src="images/projects/auto_regexify.png" alt="Auto-RegexIfy" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;">
+                        <img src="images/projects/auto_regexify.webp" alt="Auto-RegexIfy" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;" loading="lazy">
                         <div class="project-category">
                             <span>NLP</span>
                         </div>
@@ -581,7 +709,7 @@
 
                 <article class="project-card">
                     <div class="project-image">
-                        <img src="images/projects/merchant_cat.png" alt="Merchant Categorization" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;">
+                        <img src="images/projects/merchant_cat.webp" alt="Merchant Categorization" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;" loading="lazy">
                         <div class="project-category">
                             <span>ML</span>
                         </div>
@@ -613,7 +741,7 @@
 
                 <article class="project-card">
                     <div class="project-image">
-                        <img src="images/projects/DALLE_lstm_classification.webp" alt="SMS Classification" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;">
+                        <img src="images/projects/DALLE_lstm_classification.webp" alt="SMS Classification" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;" loading="lazy">
                         <div class="project-category">
                             <span>Deep Learning</span>
                         </div>
@@ -643,42 +771,9 @@
                         </div>
                     </div>
                 </article>
-
-                <article class="project-card">
-                    <div class="project-image">
-                        <img src="images/projects/DALLE_credit_scoring.webp" alt="Credit-Risk Scoring" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;">
-                        <div class="project-category">
-                            <span>ML</span>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-meta">
-                            <span class="project-date">August 2024</span>
-                            <span class="project-read-time">15 min read</span>
-                        </div>
-                        <h3 class="project-title">Credit-Risk Scoring</h3>
-                        <p class="project-excerpt">
-                            Financial risk assessment engine using gradient-boosted trees to predict default probability with 89% precision.
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">XGBoost</span>
-                            <span class="tag">Categorical Data Analysis</span>
-                            <span class="tag">Ensembling techniques</span>
-                            <span class="tag">ML-ops</span>
-                            <span class="tag">AWS</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="project-link disabled">
-                                <i class="fas fa-clock"></i>
-                                Coming Soon
-                            </a>
-                        </div>
-                    </div>
-                </article>
             </div>
             <div class="projects-cta">
-                <button class="btn-primary">View All Projects</button>
+                <a href="https://github.com/Boxxxi" class="btn-primary" target="_blank" rel="noopener noreferrer">More on GitHub</a>
             </div>
         </div>
     </section>
@@ -743,7 +838,7 @@
                     <h3>AI Games</h3>
                     <p>Interactive AI-powered games and applications showcasing machine learning in action.</p>
                     <div class="extra-placeholder" style="padding: 0; border: none; background: none;">
-                        <img src="images/projects/DALLE_hangman.png" alt="AI Games" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
+                        <img src="images/projects/DALLE_hangman.webp" alt="AI Games" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;" loading="lazy">
                     </div>
                     <div class="extra-overlay">
                         <span>Play Hangman</span>
@@ -1106,7 +1201,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 Portfolio. All rights reserved.</p>
+                <p>&copy; 2026 Abhishek Bakshi. All rights reserved.</p>
             </div>
         </div>
     </footer>
@@ -1177,7 +1272,7 @@
         </div>
     </div>
 
-    <script src="script.js?v=space-mission-8"></script>
+    <script src="script.js?v=space-mission-9"></script>
     <script src="space-sections.js?v=5"></script>
 </body>
 </html>

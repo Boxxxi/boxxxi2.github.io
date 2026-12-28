@@ -2,7 +2,11 @@
 
 ## Introduction
 
-Generating videos from text descriptions is one of the most exciting frontiers in generative AI. But current state-of-the-art models — despite producing visually striking results — have a fundamental flaw: they ignore physics. Objects pass through surfaces, liquids defy gravity, and rigid bodies bend unnaturally. This article describes **PhysVideoGenerator**, a research framework that extends the Latte Latent Diffusion Transformer architecture with physics-informed training objectives to produce videos that respect real-world physical constraints.
+Generating videos from text descriptions is one of the most exciting frontiers in generative AI. But current state-of-the-art models — despite producing visually striking results — have a fundamental flaw: they ignore physics. Objects pass through surfaces, liquids defy gravity, and rigid bodies bend unnaturally. This article describes **PhysVideoGenerator**, a research framework that extends the Latte Latent Diffusion Transformer with a learned physics signal, as a step towards videos that respect real-world physical constraints.
+
+> **Paper:** Satish, S. N. K., Jaiswal, D., Chen, H., & Bakshi, A. (2026). *PhysVideoGenerator: Towards Physically Aware Video Generation via Latent Physics Guidance.* [arXiv:2601.03665](https://arxiv.org/abs/2601.03665v1). Code: [NYUMSProjects/PhysVideoGenerator](https://github.com/NYUMSProjects/PhysVideoGenerator).
+>
+> This is a proof of concept. It shows that the joint training works, not yet that the videos are more physically realistic.
 
 ## The Problem with Existing Video Generation
 
@@ -15,7 +19,7 @@ This matters in domains where physical accuracy is critical:
 
 ## Architecture Overview
 
-PhysVideoGenerator builds on **Latte** (Latent Diffusion Transformer), a 3D Diffusion Transformer architecture that operates in a compressed latent space. The key insight is to inject physics constraints into the training objective without requiring an explicit physics simulator at inference time.
+PhysVideoGenerator builds on **Latte** (Latent Diffusion Transformer), a 3D Diffusion Transformer architecture that operates in a compressed latent space. The key idea is to give the generator physics-related features to attend to, without running a physics simulator.
 
 ### Key Components
 
@@ -24,7 +28,7 @@ PhysVideoGenerator builds on **Latte** (Latent Diffusion Transformer), a 3D Diff
 | VAE Encoder/Decoder | Latte-1 VAE | Compress/reconstruct video frames |
 | Text Encoder | T5-XXL (4096-dim) | Condition generation on text |
 | Diffusion Backbone | Latte Transformer (28 layers) | Denoise latent video |
-| Physics Module | Custom loss terms | Enforce physical plausibility |
+| Physics Module | PredictorP + V-JEPA 2 features | Predict physics tokens that guide the backbone |
 | Scheduler | DDIM (1000 train / 50 inference steps) | Control diffusion process |
 
 ### Latte Transformer Configuration
@@ -44,7 +48,18 @@ video_length = 16            # Number of frames
 
 ## Physics-Informed Training
 
-The core innovation is augmenting the standard diffusion denoising loss with physics-aware terms. Rather than relying on a full physics simulator (which would be prohibitively expensive during training), we approximate physical constraints through differentiable proxy losses computed on the generated frame sequence.
+The core idea is to borrow physical understanding from **V-JEPA 2**, a pretrained video model, rather than run a full physics simulator, which would be prohibitively expensive during training.
+
+1. **Extract targets.** V-JEPA 2 encodes each training video into a set of feature tokens.
+2. **Predict them.** A small network, **PredictorP**, learns to predict those tokens from the noisy video latents, the text embedding and the diffusion timestep.
+3. **Inject them.** The predicted tokens feed Latte's temporal blocks through a dedicated cross-attention layer.
+
+PredictorP and the new cross-attention layers train together while the rest of Latte stays frozen. The objective adds two mean-squared-error terms:
+
+```python
+# Standard diffusion loss + physics feature prediction loss
+total_loss = noise_loss + vjepa_loss_weight * vjepa_loss
+```
 
 ### Training Configuration
 
@@ -107,7 +122,7 @@ class StreamingVideoDataset(IterableDataset):
 
 ## Inference
 
-At inference time, the model performs standard DDIM sampling conditioned on the text prompt, with no additional physics computation required — the physics-awareness is baked into the model weights via the training objective.
+At inference time, the model performs standard DDIM sampling conditioned on the text prompt, with no physics simulator and no V-JEPA 2 encoder. PredictorP supplies the physics tokens directly from the noisy latents.
 
 ```python
 # Inference Configuration
@@ -141,7 +156,7 @@ def generate_video(prompt: str, model, vae, text_encoder, tokenizer) -> np.ndarr
 
 ## Evaluation Metrics
 
-Video quality is assessed across four complementary metrics:
+The evaluation code supports four complementary video quality metrics:
 
 | Metric | What it Measures | Higher is Better |
 |--------|-----------------|-----------------|
@@ -172,17 +187,17 @@ Training a 3D diffusion transformer on video data is extremely memory-intensive.
 
 - Generated videos are currently limited to 256×256 resolution and 16 frames (2 seconds at 8 FPS)
 - Physics constraint implementation is domain-specific — dynamics that work for rigid body motion may not transfer to fluid simulation
-- No publicly available benchmark specifically for physics-plausible video generation
+- Full benchmarking of physical realism, on datasets such as VideoPhy-2, is still future work
 
 ## Conclusion
 
-PhysVideoGenerator demonstrates that physics constraints can be embedded into the training of latent diffusion transformers without sacrificing the flexibility of text-conditioning. The modular architecture — separating the VAE compression, text conditioning, and diffusion backbone — makes it straightforward to swap in better pretrained components as the ecosystem matures.
+PhysVideoGenerator shows that a diffusion transformer can be trained jointly with a predictor of physics-related features. Whether that makes the videos measurably more realistic is the next question to test. The modular architecture — separating the VAE compression, text conditioning, and diffusion backbone — makes it straightforward to swap in better pretrained components as the ecosystem matures.
 
 The streaming dataset pipeline and memory-efficient training approach make this framework practical on single-GPU setups, opening up physics-aware video generation as a research direction accessible beyond well-resourced labs.
 
 ## References
 
-1. Ma, X., et al. (2024). "Latte: Latent Diffusion Transformer for Video Generation." arXiv:2401.03665.
+1. Ma, X., et al. (2024). "Latte: Latent Diffusion Transformer for Video Generation." arXiv:2401.03048.
 2. Raffel, C., et al. (2020). "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer." JMLR.
 3. Ho, J., et al. (2022). "Video Diffusion Models." NeurIPS.
 4. Song, J., et al. (2020). "Denoising Diffusion Implicit Models." ICLR 2021.
