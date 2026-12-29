@@ -1285,19 +1285,14 @@ document.addEventListener('DOMContentLoaded', function() {
     const achievementCards = document.querySelectorAll('.achievement-card');
     
     achievementCards.forEach(card => {
-        card.addEventListener('click', function() {
-            this.classList.toggle('flipped');
-        });
-        
-        // Touch events for mobile
-        card.addEventListener('touchstart', function(e) {
-            e.preventDefault();
+        card.addEventListener('click', function(e) {
+            if (e.target.closest('a')) return;
             this.classList.toggle('flipped');
         });
         
         // Keyboard accessibility
         card.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter' || e.key === ' ') {
+            if (e.target === this && (e.key === 'Enter' || e.key === ' ')) {
                 e.preventDefault();
                 this.classList.toggle('flipped');
             }

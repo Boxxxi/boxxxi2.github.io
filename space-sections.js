@@ -1,6 +1,6 @@
 /*
  * SPACE SECTIONS V1
- * Non-destructive DOM enhancements for sections after Experience.
+ * Non-destructive DOM enhancements for the homepage sections.
  * Quick revert: remove this script and space-sections.css from index.html.
  */
 
