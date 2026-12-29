@@ -66,7 +66,7 @@ The main model is **V-JEPA 2**, which predicts abstract features of the coming f
 
 ### The Control That Keeps Us Honest
 
-Some clips are simply harder to predict because more of the picture changes. So every model is compared with a baseline that knows nothing: **copy the last frame and assume nothing moves**. A model only gets credit for understanding an object if it beats that copy.
+Some clips are simply harder to predict because more of the picture changes. So every model is compared with a baseline that knows nothing: **copy the last frame and assume nothing moves**. Beating that copy doesn't prove a model understands physics. It only shows the model predicts something beyond a still picture, so we treat it as the minimum before reading anything into its surprise.
 
 ## What Comes Next
 

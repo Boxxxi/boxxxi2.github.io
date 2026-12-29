@@ -11,13 +11,13 @@
     <meta http-equiv="X-XSS-Protection" content="1; mode=block">
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
     
-    <title>Abhishek Bakshi | Data Scientist and NYU MS Data Science Student</title>
-    <meta name="description" content="Portfolio of Abhishek Bakshi, MS Data Science student at NYU and former Data Scientist II at FinBox. Projects in language models, computer vision and applied machine learning.">
+    <title>Abhishek Bakshi | World Models and Physical Reasoning, NYU MS Data Science</title>
+    <meta name="description" content="Abhishek Bakshi studies how video models and people reason about physics. MS Data Science student at NYU, with four years of industry experience building machine learning systems.">
     <link rel="canonical" href="https://boxxxi.github.io/boxxxi2.github.io/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://boxxxi.github.io/boxxxi2.github.io/">
-    <meta property="og:title" content="Abhishek Bakshi | Data Scientist and NYU MS Data Science Student">
-    <meta property="og:description" content="Projects and research in language models, computer vision and applied machine learning.">
+    <meta property="og:title" content="Abhishek Bakshi | World Models and Physical Reasoning, NYU MS Data Science">
+    <meta property="og:description" content="Research on how video models and people reason about physics, plus projects in language models and applied machine learning.">
     <meta property="og:image" content="https://boxxxi.github.io/boxxxi2.github.io/images/social-preview.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -71,21 +71,20 @@
                         Hi, I’m <span class="gradient-text">Abhishek</span>
                     </h1>
                     <p class="hero-subtitle typewriter">
-                        NYU MS Data Science Student | Deep Learning Enthusiast
+                        MS Data Science at NYU | World Models and Physical Reasoning
                     </p>
                     <div class="mission-container">
                         <p class="mission-text">
-                            I believe <span class="keyword-highlight">AI should democratize innovation</span>, not gatekeep it.
-                            My mission? To <span class="keyword-highlight">architect intelligent systems</span> that transform decision-making and build solutions
-                            that empower people to focus on <span class="keyword-highlight">creative problem-solving, breakthrough innovation, and high-impact work</span>.
+                            I study how <span class="keyword-highlight">video models and people reason about the physical world</span>:
+                            what they expect to happen next, and what surprises them.
                         </p>
                         <p class="hero-description">
-                            I'm a computational problem-solver, orchestrating the convergence of statistical modeling, ML architecture, and process automation to engineer intelligent systems with real-world impact.
-                            With extensive experience in data science, I've designed enterprise-scale ML solutions, optimized mission-critical workflows, and pioneered cutting-edge
-                            NLP frameworks and predictive credit scoring models.
+                            My NYU capstone tests whether models such as V-JEPA 2 share <a href="article.html?article=articles/capstone-intuitive-physics.md">human intuitions about physics</a>.
+                            I've also worked on <a href="article.html?article=articles/physics-video-generation.md">guiding video generation with predicted V-JEPA 2 features</a>
+                            and on <a href="article.html?article=articles/adversarial-cognitive-manipulation.md">how people's choices can be steered</a>.
                         </p>
                         <p class="hero-description">
-                            At NYU, I have studied how language models handle low-resource languages and co-authored a <a href="#publications">paper on physics-aware video generation</a>.
+                            Before NYU, I spent four years at FinBox building and deploying machine learning for credit risk and text understanding.
                         </p>
                     </div>
                     <div class="hero-cta">
@@ -407,7 +406,7 @@
                 <h3 class="project-title">Attractor Inversion: A Geometric Account of Adversarial Manipulation in Human Decision-Making</h3>
                 <p class="publication-authors"><strong>Abhishek Bakshi</strong>, Anushri Iyer, Leo Lorence George, Pavan Kulkarni (equal contribution)</p>
                 <p class="project-excerpt">
-                    Uses tiny, fully visible neural networks to show that an adversary steers people by flipping the sign of their stable preferences, not by nudging single decisions.
+                    Fits tiny neural networks to people's choices, then looks inside them. In these models, an adversary works by flipping the stable preference, not only by nudging single decisions.
                 </p>
                 <div class="project-links">
                     <a href="https://github.com/NYUMSProjects/InterpretableAdversarialManipulation" class="project-link" target="_blank" rel="noopener noreferrer">
@@ -537,18 +536,18 @@
                     <div class="project-content">
                         <div class="project-meta">
                             <span class="project-date">June 2026</span>
-                            <span class="project-read-time">10 min read</span>
+                            <span class="project-read-time">5 min read</span>
                         </div>
                         <h3 class="project-title">Wildlife Species ID from Soundscapes</h3>
                         <p class="project-excerpt">
-                            Kaggle BirdCLEF+ 2026: multi-label classification of 650+ wildlife species from continuous Pantanal soundscapes using EfficientNet SED + iterative pseudo-labeling + dialect clustering.
+                            Kaggle BirdCLEF+ 2026: identifies 234 species in Pantanal soundscapes with small sequence models on top of Google's Perch v2, and explains which validation scores to trust.
                         </p>
                         <div class="project-tags">
                             <span class="tag">Python</span>
-                            <span class="tag">EfficientNet</span>
+                            <span class="tag">PyTorch</span>
+                            <span class="tag">Perch v2</span>
+                            <span class="tag">State Space Models</span>
                             <span class="tag">ONNX</span>
-                            <span class="tag">OpenVINO</span>
-                            <span class="tag">Pseudo-Labeling</span>
                             <span class="tag">Bioacoustics</span>
                         </div>
                         <div class="project-links">
@@ -570,11 +569,11 @@
                     <div class="project-content">
                         <div class="project-meta">
                             <span class="project-date">June 2026</span>
-                            <span class="project-read-time">12 min read</span>
+                            <span class="project-read-time">8 min read</span>
                         </div>
                         <h3 class="project-title">Attractor Inversion in Human Decision-Making</h3>
                         <p class="project-excerpt">
-                            Geometric analysis of adversarial manipulation in human cognition: TinyRNN phase portraits reveal that adversaries work by inverting cognitive attractors, not nudging individual decisions.
+                            Replicates a study where an AI adversary steers people's choices, then uses four-unit networks fitted to those choices to see how the steering might work.
                         </p>
                         <div class="project-tags">
                             <span class="tag">Python</span>
@@ -1290,7 +1289,7 @@
         </div>
     </div>
 
-    <script src="script.js?v=space-mission-10"></script>
+    <script src="script.js?v=space-mission-11"></script>
     <script src="space-sections.js?v=6"></script>
 </body>
 </html>

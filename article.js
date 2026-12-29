@@ -3,8 +3,8 @@
     const articles = {
         'articles/capstone-intuitive-physics.md': { category: 'NYU MS Capstone', date: 'December 2026', read: '5 min' },
         'articles/language-highway.md': { category: 'LLM Research', date: 'December 2026', read: '6 min', code: 'https://github.com/NYUMSProjects/LanguageHighway' },
-        'articles/birdclef-2026.md': { category: 'Audio ML', date: 'June 2026', read: '10 min' },
-        'articles/adversarial-cognitive-manipulation.md': { category: 'Cognitive Science', date: 'June 2026', read: '12 min', code: 'https://github.com/NYUMSProjects/InterpretableAdversarialManipulation' },
+        'articles/birdclef-2026.md': { category: 'Audio ML', date: 'June 2026', read: '5 min' },
+        'articles/adversarial-cognitive-manipulation.md': { category: 'Cognitive Science', date: 'June 2026', read: '8 min', code: 'https://github.com/NYUMSProjects/InterpretableAdversarialManipulation' },
         'articles/nyc-street-fix.md': { category: 'AI Agent', date: 'April 2026', read: '8 min' },
         'articles/physics-video-generation.md': { category: 'Generative AI', date: 'December 2025', read: '9 min', code: 'https://github.com/NYUMSProjects/PhysVideoGenerator' },
         'articles/entity-labelling.md': { category: 'NLP', date: 'July 2025', read: '8 min' },

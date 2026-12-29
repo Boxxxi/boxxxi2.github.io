@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Generating videos from text descriptions is one of the most exciting frontiers in generative AI. But current state-of-the-art models — despite producing visually striking results — have a fundamental flaw: they ignore physics. Objects pass through surfaces, liquids defy gravity, and rigid bodies bend unnaturally. This article describes **PhysVideoGenerator**, a research framework that extends the Latte Latent Diffusion Transformer with a learned physics signal, as a step towards videos that respect real-world physical constraints.
+Generating videos from text descriptions is one of the most exciting frontiers in generative AI. But current state-of-the-art models — despite producing visually striking results — still often break physics. Objects pass through surfaces, liquids defy gravity, and rigid bodies bend unnaturally. This article describes **PhysVideoGenerator**, a research framework that extends the Latte Latent Diffusion Transformer with a learned physics signal, as a step towards videos that respect real-world physical constraints.
 
 > **Paper:** Satish, S. N. K., Jaiswal, D., Chen, H., & Bakshi, A. (2026). *PhysVideoGenerator: Towards Physically Aware Video Generation via Latent Physics Guidance.* [arXiv:2601.03665](https://arxiv.org/abs/2601.03665v1). Code: [NYUMSProjects/PhysVideoGenerator](https://github.com/NYUMSProjects/PhysVideoGenerator).
 >
@@ -10,7 +10,7 @@ Generating videos from text descriptions is one of the most exciting frontiers i
 
 ## The Problem with Existing Video Generation
 
-Text-to-video models learn statistical correlations from massive video datasets. While this enables impressive visual quality, it provides no mechanism for enforcing physical laws. The model has no concept of conservation of momentum, collision dynamics, or fluid behavior — it only knows what "looks like" a plausible video based on training data distribution.
+Text-to-video models learn statistical correlations from massive video datasets. While this enables impressive visual quality, it provides no mechanism for enforcing physical laws. Nothing in the training objective rewards conserving momentum or getting a collision right, only matching the training videos.
 
 This matters in domains where physical accuracy is critical:
 - **Scientific visualization**: simulations must match physical predictions
@@ -27,7 +27,7 @@ PhysVideoGenerator builds on **Latte** (Latent Diffusion Transformer), a 3D Diff
 {"type": "orbit", "title": "Four modules around a Latte transformer", "sub": "The backbone has 28 layers and denoises the latent video.", "sun": "LATTE", "items": [
   {"t": "Latte-1 VAE", "d": "Compresses frames to latents and back"},
   {"t": "T5-XXL text encoder", "d": "4096-dim text conditioning"},
-  {"t": "PredictorP + V-JEPA 2 features", "d": "Predicts physics tokens that guide the backbone"},
+  {"t": "PredictorP + V-JEPA 2 features", "d": "Predicts V-JEPA 2 tokens that guide the backbone"},
   {"t": "DDIM scheduler", "d": "1,000 training steps, 50 at inference"}]}
 ```
 
@@ -46,12 +46,12 @@ caption_channels = 4096      # T5-XXL embedding dimension
 video_length = 16            # Number of frames
 ```
 
-## Physics-Informed Training
+## Training with a Physics-Related Signal
 
-The core idea is to borrow physical understanding from **V-JEPA 2**, a pretrained video model, rather than run a full physics simulator, which would be prohibitively expensive during training.
+The core idea is to borrow features from **V-JEPA 2**, a pretrained video model whose features carry some information about how objects move, rather than run a full physics simulator, which would be prohibitively expensive during training.
 
 ```viz
-{"type": "flow", "title": "How a physics signal reaches the generator", "steps": [
+{"type": "flow", "title": "How V-JEPA 2 features reach the generator", "steps": [
   {"t": "Extract targets", "d": "V-JEPA 2 turns each training video into feature tokens"},
   {"t": "Predict them", "d": "PredictorP learns those tokens from noisy latents, text and the timestep"},
   {"t": "Inject them", "d": "A new cross-attention layer feeds them to Latte’s temporal blocks"}]}
@@ -125,7 +125,7 @@ class StreamingVideoDataset(IterableDataset):
 
 ## Inference
 
-At inference time, the model performs standard DDIM sampling conditioned on the text prompt, with no physics simulator and no V-JEPA 2 encoder. PredictorP supplies the physics tokens directly from the noisy latents.
+At inference time, the model performs standard DDIM sampling conditioned on the text prompt, with no physics simulator and no V-JEPA 2 encoder. PredictorP supplies the predicted V-JEPA 2 tokens directly from the noisy latents.
 
 ```python
 # Inference Configuration
@@ -189,7 +189,7 @@ Training a 3D diffusion transformer on video data is extremely memory-intensive.
 ### Current Limitations
 
 - Generated videos are currently limited to 256×256 resolution and 16 frames (2 seconds at 8 FPS)
-- Physics constraint implementation is domain-specific — dynamics that work for rigid body motion may not transfer to fluid simulation
+- The model isn't given any physical laws. The signal is only as good as what V-JEPA 2's features capture about motion
 - Full benchmarking of physical realism, on datasets such as VideoPhy-2, is still future work
 
 ## Conclusion
