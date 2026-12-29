@@ -28,25 +28,8 @@ A modern, responsive portfolio website inspired by Relume's design aesthetic, bu
   - Call-to-action buttons
   - Responsive layout
 
-### 2. Tech Stack Section
-- **Location**: Second section
-- **Features**:
-  - Continuously scrolling tech icons from left to right
-  - Hover effects on each technology
-  - Pause on hover functionality
-  - Includes popular tech stack icons (React, Node.js, Python, etc.)
-
-### 3. Experience Section
-- **Location**: Third section
-- **Features**:
-  - Interactive dial that rotates to show different years
-  - Dynamic content that changes based on selected year
-  - Auto-rotation every 3 seconds
-  - Click to manually select years
-  - Smooth transitions between years
-
-### 4. Projects Section
-- **Location**: Fourth section
+### 3. Projects Section
+- **Location**: Third section, after Publications
 - **Features**:
   - Project cards with images, descriptions, and metadata
   - Category badges (Web Development, Mobile App, AI/ML)
@@ -55,8 +38,25 @@ A modern, responsive portfolio website inspired by Relume's design aesthetic, bu
   - Responsive grid layout
   - Hover animations and effects
 
-### 5. Extras Section
+### 4. Experience Section
+- **Location**: Fourth section
+- **Features**:
+  - Interactive dial that rotates to show different years
+  - Dynamic content that changes based on selected year
+  - Auto-rotation every 3 seconds
+  - Click to manually select years
+  - Smooth transitions between years
+
+### 5. Tech Stack Section
 - **Location**: Fifth section
+- **Features**:
+  - Continuously scrolling tech icons from left to right
+  - Hover effects on each technology
+  - Pause on hover functionality
+  - Includes popular tech stack icons (React, Node.js, Python, etc.)
+
+### 6. Extras Section
+- **Location**: After Achievements and Daily Reading
 - **Features**:
   - Three cards for different interests:
     - AI Games

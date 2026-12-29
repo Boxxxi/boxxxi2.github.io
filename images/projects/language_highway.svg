@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 480" role="img" aria-label="Two routes from Urdu to English: one direct, one stopping at Hindi">
+<defs><radialGradient id="g" cx="50%" cy="55%" r="70%"><stop offset="0" stop-color="#12283a"/><stop offset="1" stop-color="#070a12"/></radialGradient>
+<linearGradient id="l" x1="0" x2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset=".5" stop-color="#6ee7b7"/><stop offset="1" stop-color="#7dd3fc"/></linearGradient></defs>
+<rect width="1120" height="480" fill="url(#g)"/>
+<g stroke="#7dd3fc" stroke-opacity=".08"><path d="M0 120H1120M0 240H1120M0 360H1120M160 0V480M320 0V480M480 0V480M640 0V480M800 0V480M960 0V480"/></g>
+<path d="M330 300H790" stroke="#7dd3fc" stroke-width="5" fill="none"/>
+<path d="M330 300C390 150 470 132 560 132S730 150 790 300" stroke="url(#l)" stroke-width="5" stroke-dasharray="14 10" fill="none"/>
+<g font-family="Georgia,serif" text-anchor="middle" fill="#f1f5f9">
+<circle cx="330" cy="300" r="52" fill="#0d1520" stroke="#a78bfa" stroke-width="3"/><text x="330" y="313" font-size="38">اردو</text>
+<circle cx="560" cy="132" r="52" fill="#0d1520" stroke="#6ee7b7" stroke-width="3"/><text x="560" y="145" font-size="36">हिन्दी</text>
+<circle cx="790" cy="300" r="52" fill="#0d1520" stroke="#7dd3fc" stroke-width="3"/><text x="790" y="311" font-size="32">EN</text></g>
+<g font-family="Menlo,Consolas,monospace" font-size="19" text-anchor="middle" fill="#a9b8c9"><text x="560" y="335">direct</text><text x="560" y="222">via a bridge</text></g>
+</svg>

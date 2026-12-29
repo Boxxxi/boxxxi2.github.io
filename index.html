@@ -11,10 +11,20 @@
     <meta http-equiv="X-XSS-Protection" content="1; mode=block">
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
     
-    <title>Portfolio - Creative Developer and Data Scientist</title>
-    <link rel="stylesheet" href="styles.css?v=space-mission-6">
+    <title>Abhishek Bakshi | World Models and Physical Reasoning, NYU MS Data Science</title>
+    <meta name="description" content="Abhishek Bakshi studies how video models and people reason about physics. MS Data Science student at NYU, with four years of industry experience building machine learning systems.">
+    <link rel="canonical" href="https://boxxxi.github.io/boxxxi2.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://boxxxi.github.io/boxxxi2.github.io/">
+    <meta property="og:title" content="Abhishek Bakshi | World Models and Physical Reasoning, NYU MS Data Science">
+    <meta property="og:description" content="Research on how video models and people reason about physics, plus projects in language models and applied machine learning.">
+    <meta property="og:image" content="https://boxxxi.github.io/boxxxi2.github.io/images/social-preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="styles.css?v=space-mission-9">
     <!-- Reversible post-Experience space theme: remove this line and space-sections.js to restore the previous design. -->
-    <link rel="stylesheet" href="space-sections.css?v=13">
+    <link rel="stylesheet" href="space-sections.css?v=14">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" crossorigin="anonymous">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,10 +46,11 @@
             </div>
             <ul class="nav-menu">
                 <li><a href="#hero">Home</a></li>
-                <li><a href="#tech-stack">Tech Stack</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#publications">Publications</a></li>
                 <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#tech-stack">Tech Stack</a></li>
+                <li><a href="#achievements">Achievements</a></li>
                 <li><a href="#daily-reading">Daily Reading</a></li>
                 <li><a href="#extras">Extras</a></li>
             </ul>
@@ -60,21 +71,20 @@
                         Hi, I’m <span class="gradient-text">Abhishek</span>
                     </h1>
                     <p class="hero-subtitle typewriter">
-                        NYU MS Data Science Student | Deep Learning Enthusiast
+                        MS Data Science at NYU | World Models and Physical Reasoning
                     </p>
                     <div class="mission-container">
                         <p class="mission-text">
-                            I believe <span class="keyword-highlight">AI should democratize innovation</span>, not gatekeep it.
-                            My mission? To <span class="keyword-highlight">architect intelligent systems</span> that transform decision-making and build solutions
-                            that empower people to focus on <span class="keyword-highlight">creative problem-solving, breakthrough innovation, and high-impact work</span>.
+                            I study how <span class="keyword-highlight">video models and people reason about the physical world</span>:
+                            what they expect to happen next, and what surprises them.
                         </p>
                         <p class="hero-description">
-                            I'm a computational problem-solver, orchestrating the convergence of statistical modeling, ML architecture, and process automation to engineer intelligent systems with real-world impact.
-                            With extensive experience in data science, I've designed enterprise-scale ML solutions, optimized mission-critical workflows, and pioneered cutting-edge
-                            NLP frameworks and predictive credit scoring models.
+                            My NYU capstone tests whether models such as V-JEPA 2 share <a href="article.html?article=articles/capstone-intuitive-physics.md">human intuitions about physics</a>.
+                            I've also worked on <a href="article.html?article=articles/physics-video-generation.md">guiding video generation with predicted V-JEPA 2 features</a>
+                            and on <a href="article.html?article=articles/adversarial-cognitive-manipulation.md">how people's choices can be steered</a>.
                         </p>
                         <p class="hero-description">
-                            From deep neural networks to distributed data engineering pipelines, I specialize in transforming complex technical concepts into accessible, efficient solutions.
+                            Before NYU, I spent four years at FinBox building and deploying machine learning for credit risk and text understanding.
                         </p>
                     </div>
                     <div class="hero-cta">
@@ -91,12 +101,429 @@
         </div>
     </section>
 
+    <!-- Publications Section -->
+    <section id="publications" class="publications">
+        <div class="container">
+            <div class="section-header">
+                <h2>Publications</h2>
+                <p>Research papers and technical reports</p>
+            </div>
+            <article class="publication-card">
+                <div class="project-meta">
+                    <span class="project-date">2026</span>
+                    <span class="project-read-time">ICML 2026 workshops: Compositional Learning, AI for Good</span>
+                </div>
+                <h3 class="project-title">Attractor Inversion: A Geometric Account of Adversarial Manipulation in Human Decision-Making</h3>
+                <p class="publication-authors"><strong>Abhishek Bakshi</strong>, Anushri Iyer, Leo Lorence George, Pavan Kulkarni (equal contribution)</p>
+                <p class="project-excerpt">
+                    Fits tiny neural networks to people's choices, then looks inside them. In these models, an adversary works by flipping the stable preference, not only by nudging single decisions.
+                </p>
+                <div class="project-links">
+                    <a href="https://github.com/NYUMSProjects/InterpretableAdversarialManipulation" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-github"></i>
+                        Code
+                    </a>
+                    <a href="article.html?article=articles/adversarial-cognitive-manipulation.md" class="project-link">
+                        <i class="fas fa-book"></i>
+                        Article
+                    </a>
+                </div>
+            </article>
+
+            <article class="publication-card">
+                <div class="project-meta">
+                    <span class="project-date">January 2026</span>
+                    <span class="project-read-time">arXiv preprint</span>
+                </div>
+                <h3 class="project-title">PhysVideoGenerator: Towards Physically Aware Video Generation via Latent Physics Guidance</h3>
+                <p class="publication-authors">Siddarth Nilol Kundur Satish, Devesh Jaiswal, Hongyu Chen, <strong>Abhishek Bakshi</strong></p>
+                <p class="project-excerpt">
+                    A proof of concept that trains a small network to predict V-JEPA 2 features from noisy video latents, then uses them to guide the Latte diffusion transformer.
+                </p>
+                <div class="project-links">
+                    <a href="https://arxiv.org/abs/2601.03665v1" class="project-link primary" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-file-lines"></i>
+                        Read Paper
+                    </a>
+                    <a href="https://github.com/NYUMSProjects/PhysVideoGenerator" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-github"></i>
+                        Code
+                    </a>
+                    <a href="article.html?article=articles/physics-video-generation.md" class="project-link">
+                        <i class="fas fa-book"></i>
+                        Article
+                    </a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured <span class="gradient-text">Projects</span></h2>
+                <p>Articles and case studies from my recent work</p>
+            </div>
+            <div class="projects-grid">
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="images/projects/capstone_physics.svg" alt="A dropped ball bouncing as expected, or stopping dead" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;" loading="lazy">
+                        <div class="project-category">
+                            <span>MS Capstone</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-date">Sep 2026 - Present</span>
+                            <span class="project-read-time">5 min read</span>
+                        </div>
+                        <h3 class="project-title">Intuitive Physics in Humans and Machines</h3>
+                        <p class="project-excerpt">
+                            NYU MS capstone. Tests whether video models such as V-JEPA 2 share human intuitions about physics, by measuring their surprise at 1,000 rendered clips where objects move in expected and unexpected ways.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">PyTorch</span>
+                            <span class="tag">V-JEPA 2</span>
+                            <span class="tag">World Models</span>
+                            <span class="tag">Blender</span>
+                            <span class="tag">Cognitive Science</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="article.html?article=articles/capstone-intuitive-physics.md" class="project-link primary">
+                                <i class="fas fa-book"></i>
+                                Read Article
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="images/projects/language_highway.svg" alt="LanguageHighway" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;" loading="lazy">
+                        <div class="project-category">
+                            <span>LLM Research</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-date">December 2026</span>
+                            <span class="project-read-time">6 min read</span>
+                        </div>
+                        <h3 class="project-title">LanguageHighway: Can a Language Bridge?</h3>
+                        <p class="project-excerpt">
+                            Tests whether a related language helps an LLM get from a low-resource language to English. Across 13 language pairs, no bridge clearly beat going straight to English.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">PyTorch</span>
+                            <span class="tag">Qwen3</span>
+                            <span class="tag">LoRA</span>
+                            <span class="tag">In-Context Learning</span>
+                            <span class="tag">Slurm</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="article.html?article=articles/language-highway.md" class="project-link primary">
+                                <i class="fas fa-book"></i>
+                                Read Article
+                            </a>
+                            <a href="https://github.com/NYUMSProjects/LanguageHighway" class="project-link" target="_blank" rel="noopener noreferrer">
+                                <i class="fab fa-github"></i>
+                                Code
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="images/projects/bird_clef.webp" alt="BirdCLEF 2026" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;" loading="lazy">
+                        <div class="project-category">
+                            <span>Audio ML</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-date">June 2026</span>
+                            <span class="project-read-time">5 min read</span>
+                        </div>
+                        <h3 class="project-title">Wildlife Species ID from Soundscapes</h3>
+                        <p class="project-excerpt">
+                            Kaggle BirdCLEF+ 2026: identifies 234 species in Pantanal soundscapes with small sequence models on top of Google's Perch v2, and explains which validation scores to trust.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">PyTorch</span>
+                            <span class="tag">Perch v2</span>
+                            <span class="tag">State Space Models</span>
+                            <span class="tag">ONNX</span>
+                            <span class="tag">Bioacoustics</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="article.html?article=articles/birdclef-2026.md" class="project-link primary">
+                                <i class="fas fa-book"></i>
+                                Read Article
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="images/projects/attractor_inversion.webp" alt="Adversarial Cognitive Manipulation" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;" loading="lazy">
+                        <div class="project-category">
+                            <span>Cognitive Science</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-date">June 2026</span>
+                            <span class="project-read-time">8 min read</span>
+                        </div>
+                        <h3 class="project-title">Attractor Inversion in Human Decision-Making</h3>
+                        <p class="project-excerpt">
+                            Replicates a study where an AI adversary steers people's choices, then uses four-unit networks fitted to those choices to see how the steering might work.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">PyTorch</span>
+                            <span class="tag">Reinforcement Learning</span>
+                            <span class="tag">Cognitive Modeling</span>
+                            <span class="tag">DQN</span>
+                            <span class="tag">A2C</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="article.html?article=articles/adversarial-cognitive-manipulation.md" class="project-link primary">
+                                <i class="fas fa-book"></i>
+                                Read Article
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="images/projects/nyc_streetfix.webp" alt="NYC StreetFix" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;" loading="lazy">
+                        <div class="project-category">
+                            <span>AI Agent</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-date">April 2026</span>
+                            <span class="project-read-time">8 min read</span>
+                        </div>
+                        <h3 class="project-title">NYC StreetFix: AI-Powered 311 Co-Pilot</h3>
+                        <p class="project-excerpt">
+                            Multimodal AI agent that classifies street-level infrastructure issues from photos, voice, or text and submits structured 311 complaints in 17 languages via SMS, email, or call.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Gemini 2.5</span>
+                            <span class="tag">FastAPI</span>
+                            <span class="tag">Twilio</span>
+                            <span class="tag">SendGrid</span>
+                            <span class="tag">NYC Open Data</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="article.html?article=articles/nyc-street-fix.md" class="project-link primary">
+                                <i class="fas fa-book"></i>
+                                Read Article
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="images/projects/phys_videogen.webp" alt="Physics-Aware Video Generation" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;" loading="lazy">
+                        <div class="project-category">
+                            <span>Generative AI</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-date">December 2025</span>
+                            <span class="project-read-time">9 min read</span>
+                        </div>
+                        <h3 class="project-title">Physics-Aware Video Generation</h3>
+                        <p class="project-excerpt">
+                            A proof of concept that guides the Latte Latent Diffusion Transformer with predicted V-JEPA 2 features, as a step towards text-to-video that respects real-world physics.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">PyTorch</span>
+                            <span class="tag">Diffusers</span>
+                            <span class="tag">T5</span>
+                            <span class="tag">VAE</span>
+                            <span class="tag">DDIM</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="article.html?article=articles/physics-video-generation.md" class="project-link primary">
+                                <i class="fas fa-book"></i>
+                                Read Article
+                            </a>
+                            <a href="https://arxiv.org/abs/2601.03665v1" class="project-link" target="_blank" rel="noopener noreferrer">
+                                <i class="fas fa-file-lines"></i>
+                                Paper
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="images/projects/DALLE_entity_labelling.webp" alt="LLM Entity Labelling" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;" loading="lazy">
+                        <div class="project-category">
+                            <span>NLP</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-date">July 2025</span>
+                            <span class="project-read-time">8 min read</span>
+                        </div>
+                        <h3 class="project-title">Entity Label LLM</h3>
+                        <p class="project-excerpt">
+                            Advanced NLP pipeline that combines regex patterns and LLM capabilities to extract and label financial entities from SMS data, enabling comprehensive user behavior analysis.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Gemini 2.5 Flash</span>
+                            <span class="tag">Regex</span>
+                            <span class="tag">NLP</span>
+                            <span class="tag">FastAPI</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="article.html?article=articles/entity-labelling.md" class="project-link primary">
+                                <i class="fas fa-book"></i>
+                                Read Article
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="images/projects/auto_regexify.webp" alt="Auto-RegexIfy" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;" loading="lazy">
+                        <div class="project-category">
+                            <span>NLP</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-date">July 2025</span>
+                            <span class="project-read-time">6 min read</span>
+                        </div>
+                        <h3 class="project-title">Auto-RegexIfy</h3>
+                        <p class="project-excerpt">
+                            NLP pipeline that generates optimized regex patterns from unstructured text, enhancing entity extraction with 93% accuracy.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Regex</span>
+                            <span class="tag">LLMs</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="article.html?article=articles/auto-regexify.md" class="project-link primary">
+                                <i class="fas fa-book"></i>
+                                Read Article
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="images/projects/DALLE_lstm_classification.webp" alt="SMS Classification" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;" loading="lazy">
+                        <div class="project-category">
+                            <span>Deep Learning</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-date">July 2025</span>
+                            <span class="project-read-time">12 min read</span>
+                        </div>
+                        <h3 class="project-title">Multi-Category SMS Classification</h3>
+                        <p class="project-excerpt">
+                            Hierarchical LSTM framework trained on 1M+ messages, reaching 98%+ accuracy across SMS type, account type and transaction tasks.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">FastText</span>
+                            <span class="tag">LSTM</span>
+                            <span class="tag">Re-Inforcement Learning</span>
+                            <span class="tag">AWS</span>
+                            <span class="tag">FastApi</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="article.html?article=articles/sms-classification.md" class="project-link primary">
+                                <i class="fas fa-book"></i>
+                                Read Article
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="images/projects/merchant_cat.webp" alt="Merchant Categorization" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;" loading="lazy">
+                        <div class="project-category">
+                            <span>ML</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-date">October 2024</span>
+                            <span class="project-read-time">10 min read</span>
+                        </div>
+                        <h3 class="project-title">Unsupervised Merchant Categorization</h3>
+                        <p class="project-excerpt">
+                            Self-organizing system using FastText embeddings and clustering to group merchants into coherent spend categories, reaching a silhouette score of 0.345.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Regex</span>
+                            <span class="tag">FastText</span>
+                            <span class="tag">HDBSCAN</span>
+                            <span class="tag">WordCloud</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="article.html?article=articles/merchant-categorization.md" class="project-link primary">
+                                <i class="fas fa-book"></i>
+                                Read Article
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <div class="projects-cta">
+                <a href="https://github.com/Boxxxi" class="btn-primary" target="_blank" rel="noopener noreferrer">More on GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience">
+        <div class="container">
+            <div class="section-header">
+                <h2>Experience</h2>
+                <p>My journey through the years</p>
+            </div>
+            <div class="experience-timeline">
+                <!-- Experience dial will be dynamically created here -->
+            </div>
+        </div>
+    </section>
+
     <!-- Tech Stack Section -->
     <section id="tech-stack" class="tech-stack">
         <div class="container">
             <div class="section-header">
                 <h2>Technical <span class="gradient-text">Stack</span></h2>
-                <p>Technologies I've worked with and mastered over the years</p>
+                <p>Technologies I've worked with over the years</p>
             </div>
             <div class="tech-slider">
                 <div class="solar-core" aria-hidden="true">
@@ -197,20 +624,11 @@
                         <img src="images/icons/icons8-css-logo.svg" alt="CSS" class="tech-icon">
                         <span>CSS</span>
                     </div>
+                    <div class="tech-item">
+                        <img src="images/icons/slurm.svg" alt="Slurm" class="tech-icon">
+                        <span>Slurm</span>
+                    </div>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="experience">
-        <div class="container">
-            <div class="section-header">
-                <h2>Experience</h2>
-                <p>My journey through the years</p>
-            </div>
-            <div class="experience-timeline">
-                <!-- Experience dial will be dynamically created here -->
             </div>
         </div>
     </section>
@@ -224,52 +642,7 @@
             </div>
             <div class="achievements-grid">
                 <div class="achievements-track">
-                    <div class="achievement-card" data-achievement="toefl">
-                    <div class="card-inner">
-                        <div class="card-front">
-                            <h3>TOEFL iBT</h3>
-                            <p>Test of English as a Foreign Language</p>
-                        </div>
-                        <div class="card-back">
-                            <div class="achievement-score">117/120</div>
-                            <p class="org">ETS</p>
-                            <p class="date">Nov 2024</p>
-                            <a href="https://www.ets.org/toefl" target="_blank" rel="noopener noreferrer" class="learn-more">Learn More →</a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="achievement-card" data-achievement="gmat">
-                    <div class="card-inner">
-                        <div class="card-front">
-                            <h3>GMAT</h3>
-                            <p>Graduate Management Admission Test</p>
-                        </div>
-                        <div class="card-back">
-                            <div class="achievement-score">760/800</div>
-                            <p class="org">GMAC</p>
-                            <p class="date">Aug 2023</p>
-                            <a href="https://www.gmac.com/gmat" target="_blank" rel="noopener noreferrer" class="learn-more">Learn More →</a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="achievement-card" data-achievement="gre">
-                    <div class="card-inner">
-                        <div class="card-front">
-                            <h3>GRE</h3>
-                            <p>Graduate Record Examinations</p>
-                        </div>
-                        <div class="card-back">
-                            <div class="achievement-score">325/340</div>
-                            <p class="org">ETS</p>
-                            <p class="date">Sep 2022</p>
-                            <a href="https://www.ets.org/gre" target="_blank" rel="noopener noreferrer" class="learn-more">Learn More →</a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="achievement-card" data-achievement="madhava-2018">
+                    <div class="achievement-card" data-achievement="madhava-2018">
                     <div class="card-inner">
                         <div class="card-front">
                             <h3>Madhava Mathematics</h3>
@@ -373,313 +746,13 @@
                         </div>
                     </div>
                 </div>
+                </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <div class="section-header">
-                <h2>Featured <span class="gradient-text">Projects</span></h2>
-                <p>Articles and case studies from my recent work</p>
-            </div>
-            <div class="projects-grid">
-                <article class="project-card">
-                    <div class="project-image">
-                        <img src="images/projects/bird_clef.png" alt="BirdCLEF 2026" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;">
-                        <div class="project-category">
-                            <span>Audio ML</span>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-meta">
-                            <span class="project-date">June 2026</span>
-                            <span class="project-read-time">10 min read</span>
-                        </div>
-                        <h3 class="project-title">Wildlife Species ID from Soundscapes</h3>
-                        <p class="project-excerpt">
-                            Kaggle BirdCLEF+ 2026: multi-label classification of 650+ wildlife species from continuous Pantanal soundscapes using EfficientNet SED + iterative pseudo-labeling + dialect clustering.
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">EfficientNet</span>
-                            <span class="tag">ONNX</span>
-                            <span class="tag">OpenVINO</span>
-                            <span class="tag">Pseudo-Labeling</span>
-                            <span class="tag">Bioacoustics</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="article.html?article=articles/birdclef-2026.md" class="project-link primary">
-                                <i class="fas fa-book"></i>
-                                Read Article
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-image">
-                        <img src="images/projects/attractor_inversion.png" alt="Adversarial Cognitive Manipulation" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;">
-                        <div class="project-category">
-                            <span>Cognitive Science</span>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-meta">
-                            <span class="project-date">June 2026</span>
-                            <span class="project-read-time">12 min read</span>
-                        </div>
-                        <h3 class="project-title">Attractor Inversion in Human Decision-Making</h3>
-                        <p class="project-excerpt">
-                            Geometric analysis of adversarial manipulation in human cognition: TinyRNN phase portraits reveal that adversaries work by inverting cognitive attractors, not nudging individual decisions.
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">PyTorch</span>
-                            <span class="tag">Reinforcement Learning</span>
-                            <span class="tag">Cognitive Modeling</span>
-                            <span class="tag">DQN</span>
-                            <span class="tag">A2C</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="article.html?article=articles/adversarial-cognitive-manipulation.md" class="project-link primary">
-                                <i class="fas fa-book"></i>
-                                Read Article
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-image">
-                        <img src="images/projects/nyc_streetfix.png" alt="NYC StreetFix" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;">
-                        <div class="project-category">
-                            <span>AI Agent</span>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-meta">
-                            <span class="project-date">April 2026</span>
-                            <span class="project-read-time">8 min read</span>
-                        </div>
-                        <h3 class="project-title">NYC StreetFix: AI-Powered 311 Co-Pilot</h3>
-                        <p class="project-excerpt">
-                            Multimodal AI agent that classifies street-level infrastructure issues from photos, voice, or text and submits structured 311 complaints in 17 languages via SMS, email, or call.
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">Gemini 2.5</span>
-                            <span class="tag">FastAPI</span>
-                            <span class="tag">Twilio</span>
-                            <span class="tag">SendGrid</span>
-                            <span class="tag">NYC Open Data</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="article.html?article=articles/nyc-street-fix.md" class="project-link primary">
-                                <i class="fas fa-book"></i>
-                                Read Article
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-image">
-                        <img src="images/projects/phys_videogen.png" alt="Physics-Aware Video Generation" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;">
-                        <div class="project-category">
-                            <span>Generative AI</span>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-meta">
-                            <span class="project-date">December 2025</span>
-                            <span class="project-read-time">9 min read</span>
-                        </div>
-                        <h3 class="project-title">Physics-Aware Video Generation</h3>
-                        <p class="project-excerpt">
-                            Extending the Latte Latent Diffusion Transformer with physics-informed training objectives to generate text-conditioned videos that respect real-world physical constraints.
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">PyTorch</span>
-                            <span class="tag">Diffusers</span>
-                            <span class="tag">T5</span>
-                            <span class="tag">VAE</span>
-                            <span class="tag">DDIM</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="article.html?article=articles/physics-video-generation.md" class="project-link primary">
-                                <i class="fas fa-book"></i>
-                                Read Article
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-image">
-                        <img src="images/projects/DALLE_entity_labelling.webp" alt="LLM Entity Labelling" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;">
-                        <div class="project-category">
-                            <span>NLP</span>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-meta">
-                            <span class="project-date">December 2024</span>
-                            <span class="project-read-time">8 min read</span>
-                        </div>
-                        <h3 class="project-title">Entity Label LLM</h3>
-                        <p class="project-excerpt">
-                            Advanced NLP pipeline that combines regex patterns and LLM capabilities to extract and label financial entities from SMS data, enabling comprehensive user behavior analysis.
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">Claude-3.7</span>
-                            <span class="tag">Regex</span>
-                            <span class="tag">NLP</span>
-                            <span class="tag">FastAPI</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="article.html?article=articles/entity-labelling.md" class="project-link primary">
-                                <i class="fas fa-book"></i>
-                                Read Article
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-image">
-                        <img src="images/projects/auto_regexify.png" alt="Auto-RegexIfy" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;">
-                        <div class="project-category">
-                            <span>NLP</span>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-meta">
-                            <span class="project-date">November 2024</span>
-                            <span class="project-read-time">6 min read</span>
-                        </div>
-                        <h3 class="project-title">Auto-RegexIfy</h3>
-                        <p class="project-excerpt">
-                            NLP pipeline that generates optimized regex patterns from unstructured text, enhancing entity extraction with 93% accuracy.
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">Regex</span>
-                            <span class="tag">LLMs</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="article.html?article=articles/auto-regexify.md" class="project-link primary">
-                                <i class="fas fa-book"></i>
-                                Read Article
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-image">
-                        <img src="images/projects/merchant_cat.png" alt="Merchant Categorization" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;">
-                        <div class="project-category">
-                            <span>ML</span>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-meta">
-                            <span class="project-date">October 2024</span>
-                            <span class="project-read-time">10 min read</span>
-                        </div>
-                        <h3 class="project-title">Unsupervised Merchant Categorization</h3>
-                        <p class="project-excerpt">
-                            Self-organizing system using FastText embeddings and clustering to categorize merchants with 87% accuracy.
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">Regex</span>
-                            <span class="tag">FastText</span>
-                            <span class="tag">HDBSCAN</span>
-                            <span class="tag">WordCloud</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="article.html?article=articles/merchant-categorization.md" class="project-link primary">
-                                <i class="fas fa-book"></i>
-                                Read Article
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-image">
-                        <img src="images/projects/DALLE_lstm_classification.webp" alt="SMS Classification" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;">
-                        <div class="project-category">
-                            <span>Deep Learning</span>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-meta">
-                            <span class="project-date">September 2024</span>
-                            <span class="project-read-time">12 min read</span>
-                        </div>
-                        <h3 class="project-title">Multi-Category SMS Classification</h3>
-                        <p class="project-excerpt">
-                            Hierarchical deep learning framework achieving 91% accuracy across 27 categories with reinforcement learning optimization.
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">GloVe</span>
-                            <span class="tag">LSTM</span>
-                            <span class="tag">Re-Inforcement Learning</span>
-                            <span class="tag">AWS</span>
-                            <span class="tag">FastApi</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="article.html?article=articles/sms-classification.md" class="project-link primary">
-                                <i class="fas fa-book"></i>
-                                Read Article
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-image">
-                        <img src="images/projects/DALLE_credit_scoring.webp" alt="Credit-Risk Scoring" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;">
-                        <div class="project-category">
-                            <span>ML</span>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-meta">
-                            <span class="project-date">August 2024</span>
-                            <span class="project-read-time">15 min read</span>
-                        </div>
-                        <h3 class="project-title">Credit-Risk Scoring</h3>
-                        <p class="project-excerpt">
-                            Financial risk assessment engine using gradient-boosted trees to predict default probability with 89% precision.
-                        </p>
-                        <div class="project-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">XGBoost</span>
-                            <span class="tag">Categorical Data Analysis</span>
-                            <span class="tag">Ensembling techniques</span>
-                            <span class="tag">ML-ops</span>
-                            <span class="tag">AWS</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="project-link disabled">
-                                <i class="fas fa-clock"></i>
-                                Coming Soon
-                            </a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-            <div class="projects-cta">
-                <button class="btn-primary">View All Projects</button>
-            </div>
+            <dl class="test-scores" aria-label="Test scores">
+                <div><dt>TOEFL iBT</dt><dd>117<span>/120</span></dd></div>
+                <div><dt>GMAT</dt><dd>760<span>/800</span></dd></div>
+                <div><dt>GRE</dt><dd>325<span>/340</span></dd></div>
+            </dl>
         </div>
     </section>
 
@@ -743,7 +816,7 @@
                     <h3>AI Games</h3>
                     <p>Interactive AI-powered games and applications showcasing machine learning in action.</p>
                     <div class="extra-placeholder" style="padding: 0; border: none; background: none;">
-                        <img src="images/projects/DALLE_hangman.png" alt="AI Games" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
+                        <img src="images/projects/DALLE_hangman.webp" alt="AI Games" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;" loading="lazy">
                     </div>
                     <div class="extra-overlay">
                         <span>Play Hangman</span>
@@ -1106,7 +1179,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 Portfolio. All rights reserved.</p>
+                <p>&copy; 2026 Abhishek Bakshi. All rights reserved.</p>
             </div>
         </div>
     </footer>
@@ -1177,7 +1250,7 @@
         </div>
     </div>
 
-    <script src="script.js?v=space-mission-8"></script>
-    <script src="space-sections.js?v=5"></script>
+    <script src="script.js?v=space-mission-12"></script>
+    <script src="space-sections.js?v=7"></script>
 </body>
 </html>

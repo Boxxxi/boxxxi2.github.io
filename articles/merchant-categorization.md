@@ -6,13 +6,14 @@ In the financial and e-commerce sectors, accurately categorizing merchants based
 
 The primary objective is to develop an ML-driven system that classifies merchants from transactional data. The methodology encompasses data preprocessing, embedding generation, dimensionality reduction, clustering, and visualization (and of course, further iterations of the same!).
 
-**Key Components:**
-
-- **Data Preprocessing:** Cleaning and preparing merchant names.
-- **Embedding Generation:** Transforming text data into numerical representations using FastText.
-- **Dimensionality Reduction:** Utilizing UMAP to project embeddings into a lower-dimensional space.
-- **Clustering:** Applying HDBSCAN and KMeans to group similar merchants.
-- **Visualization:** Creating word clouds and plots to interpret clustering results.
+```viz
+{"type": "flow", "title": "From raw merchant names to readable clusters", "steps": [
+  {"t": "Clean", "d": "Strip noise from merchant names"},
+  {"t": "Embed", "d": "FastText turns names into vectors"},
+  {"t": "Reduce", "d": "UMAP projects them to fewer dimensions"},
+  {"t": "Cluster", "d": "HDBSCAN and KMeans group similar merchants"},
+  {"t": "Inspect", "d": "Word clouds and plots explain each group"}]}
+```
 
 ## 1. Data Preprocessing
 
@@ -218,39 +219,36 @@ plt.show()
 
 You may need to tune the hyperparaneters to get best results. For this exercise, the best results were achieved at the following parameter values.
 
-```markdown
+```python
 # Hyperparameters
 n_neighbors = 10
 n_components = 30
 min_cluster_size = 500
 min_samples = 50
+```
 
-# Clustering results
-n_clusters = 29
-purity = 0.05
-silhouette_score = 0.20
-noise_ratio = 28%
+```viz
+{"type": "stats", "title": "What the best run produced", "items": [
+  {"v": "29", "l": "clusters"},
+  {"v": "0.345", "l": "silhouette score"},
+  {"v": "28%", "l": "of points left as noise"},
+  {"v": "0.05", "l": "purity"}]}
 ```
 
 ### Sample of Final Cluster Wordclouds
 
-<!-- > Wordcloud images shown below are stored in `images/projects/merchant-categorization/` and are referenced from this article via `images/...` paths. -->
-
-<div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
-    <img src="images/projects/merchant-categorization/Cluster_wordcloud2.png" width="30%" alt="Wordcloud Cluster 1"/>
-    <img src="images/projects/merchant-categorization/Cluster_wordcloud32.png" width="30%" alt="Wordcloud Cluster 2"/>
-    <img src="images/projects/merchant-categorization/Cluster_wordcloud25.png" width="30%" alt="Wordcloud Cluster 3"/>
-</div>
-
-<div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
-    <img src="images/projects/merchant-categorization/Cluster_wordcloud19.png" width="30%" alt="Wordcloud Cluster 4"/>
-    <img src="images/projects/merchant-categorization/Cluster_wordcloud22.png" width="30%" alt="Wordcloud Cluster 5"/>
-    <img src="images/projects/merchant-categorization/Cluster_wordcloud23.png" width="30%" alt="Wordcloud Cluster 6"/>
+<div class="cloud-grid">
+<img src="images/projects/merchant-categorization/cluster_2_dark.webp" width="793" height="409" loading="lazy" alt="Word cloud of a cluster dominated by supermarkets and malls"/>
+<img src="images/projects/merchant-categorization/cluster_32_dark.webp" width="793" height="409" loading="lazy" alt="Word cloud of a cluster dominated by insurance companies"/>
+<img src="images/projects/merchant-categorization/cluster_25_dark.webp" width="793" height="409" loading="lazy" alt="Word cloud of a cluster dominated by hospitals and pharmacies"/>
+<img src="images/projects/merchant-categorization/cluster_19_dark.webp" width="793" height="409" loading="lazy" alt="Word cloud of a cluster dominated by mobile and electronics stores"/>
+<img src="images/projects/merchant-categorization/cluster_22_dark.webp" width="793" height="409" loading="lazy" alt="Word cloud of a cluster dominated by mutual funds"/>
+<img src="images/projects/merchant-categorization/cluster_23_dark.webp" width="793" height="409" loading="lazy" alt="Word cloud of a cluster dominated by banks"/>
 </div>
 
 ## Conclusion
 
-The low **purity** and **silhouette** scores indicate presence of high impurity in the data. Similarly, **noise ratio** is also pretty high, showing that the model was not able to group many points into clusters.
+The low **purity** and modest **silhouette** scores indicate presence of high impurity in the data. Similarly, **noise ratio** is also pretty high, showing that the model was not able to group many points into clusters.
 
 The silver lining here is that the **WordClouds** show that clusters are interpretable. For improvement, clusters created on impurities can be used to systematically remove such data and clean input data for next iteration.
 

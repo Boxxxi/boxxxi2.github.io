@@ -33,39 +33,30 @@ The text-first server accepts images, audio, text, and optional GPS coordinates.
 
 Each user session progresses through a guided pipeline with explicit confirmation checkpoints:
 
-```
-New Request (image + text + optional GPS)
-    │
-    ├── [GPS provided] → Reverse Geocode → Await Address Confirmation
-    │                       ├── yes → Process Incident (Auto Pipeline)
-    │                       └── no  → Await Address Correction
-    │
-    ├── [image only]  → Auto Pipeline (immediate)
-    │
-    └── [text/audio]  → General LLM conversation
-                            └──→ Auto Pipeline when issue identified
-                                    │
-                            Await Details Confirmation
-                             ├── yes → Await Submission Mode
-                             │          ├── SMS   → Twilio
-                             │          ├── Email → SendGrid
-                             │          └── Call  → Twilio TwiML
-                             └── no  → Await Details Correction
+```viz
+{"type": "tree", "title": "How a session moves from a photo to a submitted report", "sub": "Violet boxes wait for the user. Mint boxes run or send something.", "root": {"t": "New request: image, text, optional GPS", "next": [{"on": "GPS provided", "t": "Reverse geocode", "next": [{"on": "", "t": "Confirm address", "kind": "wait", "next": [{"on": "yes", "t": "Process incident (auto pipeline)", "kind": "done"},
+  {"on": "no", "t": "Correct address", "kind": "wait"}]}]},
+  {"on": "image only", "t": "Auto pipeline, right away", "kind": "done"},
+  {"on": "text or audio", "t": "General LLM conversation", "next": [{"on": "issue identified", "t": "Auto pipeline", "kind": "done", "next": [{"on": "", "t": "Confirm details", "kind": "wait", "next": [{"on": "yes", "t": "Choose how to submit", "kind": "wait", "next": [{"on": "SMS", "t": "Twilio", "kind": "done"},
+  {"on": "email", "t": "SendGrid", "kind": "done"},
+  {"on": "call", "t": "Twilio TwiML", "kind": "done"}]},
+  {"on": "no", "t": "Correct details", "kind": "wait"}]}]}]}]}}
 ```
 
 ## The AI Tools Pipeline
 
 The core intelligence is a 7-step sequential pipeline powered entirely by Gemini:
 
-| Step | Tool | Output |
-|------|------|--------|
-| 1 | `detect_language` | ISO 639-1 language code (17 languages) |
-| 2 | `classify_scene` | Issue type, severity, safety risk, confidence |
-| 3 | `extract_incident` | Structured `IncidentReport` with summary |
-| 4 | Agency Mapping | DOT / DEP / DSNY / DPR / OEM / NYPD routing |
-| 5 | `draft_311_report` | Professional 311 complaint text (bilingual if non-English) |
-| 6 | `generate_visual_card` | PNG hazard card with severity badge and location |
-| 7 | TTS Audio | MP3 spoken summary for voice responses |
+```viz
+{"type": "flow", "column": true, "title": "Seven tools, one after another", "steps": [
+  {"t": "detect_language", "d": "ISO 639-1 code, 17 languages"},
+  {"t": "classify_scene", "d": "Issue type, severity, safety risk and confidence"},
+  {"t": "extract_incident", "d": "A structured IncidentReport with a summary"},
+  {"t": "Agency mapping", "d": "Routes to DOT, DEP, DSNY, DPR, OEM or NYPD"},
+  {"t": "draft_311_report", "d": "Professional 311 text, bilingual if the user isn’t writing in English"},
+  {"t": "generate_visual_card", "d": "PNG hazard card with a severity badge and location"},
+  {"t": "TTS audio", "d": "MP3 spoken summary for voice replies"}]}
+```
 
 ### Classification and Extraction
 

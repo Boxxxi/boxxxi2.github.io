@@ -2,282 +2,97 @@
 
 ## Introduction
 
-The Brazilian Pantanal — the world's largest tropical wetland, spanning over 150,000 km² — is home to more than 650 bird species and a staggering diversity of amphibians, mammals, reptiles, and insects. Traditional biodiversity monitoring across this remote landscape is prohibitively costly. In response, researchers have deployed a network of approximately 1,000 passive acoustic recorders that continuously capture wildlife sounds. The resulting data volume is far too large for manual review.
+The Pantanal is the world's largest tropical wetland. Recorders left in the field there capture birds, frogs, insects and mammals around the clock, far more audio than anyone can listen to.
 
-This article describes our approach to the **BirdCLEF+ 2026 Kaggle competition**: building ML models that identify which wildlife species are vocalizing in continuous soundscape recordings from the Pantanal. The task is framed as **multi-label classification over 5-second audio windows**, evaluated by macro-averaged ROC-AUC.
+**BirdCLEF+ 2026** is a Kaggle competition that asks which of **234 species** can be heard in each 5-second window of those recordings. This article covers the system our three-person team built as a course project, how we tested it, and which of our numbers I trust.
 
-## The Challenge
-
-BirdCLEF is one of the hardest audio classification challenges in machine learning — not because the individual models are complex, but because of a severe **domain gap**: training data consists of clean, focal recordings of individual species (from Xeno-canto and iNaturalist), while test data is continuous multi-species soundscapes recorded in noisy, real-world conditions.
-
-Key difficulties include:
-
-1. **Domain shift**: Clean single-species clips → noisy multi-species recordings with wind, water, and insect chorus
-2. **Class imbalance**: Some species appear thousands of times; others only a handful
-3. **Multi-label**: Multiple species may be vocalizing simultaneously in a 5-second window
-4. **CPU-only inference**: The competition requires predictions within a 90-minute CPU budget — no GPU at test time
-5. **Rare species**: Macro-averaged AUC weights rare and common species equally
-
-## Data and Competition Setup
-
-| Aspect | Details |
-|--------|---------|
-| Competition | BirdCLEF+ 2026 (Kaggle, $50,000 prize pool) |
-| Region | Pantanal wetlands, Brazil |
-| Target taxa | Birds (650+), amphibians, mammals, insects |
-| Training data | Focal recordings from Xeno-canto + iNaturalist |
-| Test data | Continuous soundscapes from ~1,000 acoustic recorders |
-| Evaluation metric | Macro-averaged ROC-AUC (excluding empty classes) |
-| Inference constraint | 90 minutes, CPU-only, no internet |
-| Audio format | 32 kHz, predictions every 5 seconds |
-
-## Audio Representation
-
-All audio is converted to **log-mel spectrograms** before model input — the dominant paradigm across every BirdCLEF competition since 2020:
-
-```python
-import librosa
-import numpy as np
-
-def audio_to_melspec(audio_path: str, 
-                     sample_rate: int = 32000,
-                     n_mels: int = 128,
-                     n_fft: int = 1024,
-                     hop_length: int = 320,
-                     fmin: int = 50,
-                     fmax: int = 14000) -> np.ndarray:
-    y, sr = librosa.load(audio_path, sr=sample_rate, mono=True)
-    
-    # Convert to mel spectrogram
-    mel = librosa.feature.melspectrogram(
-        y=y, sr=sr, n_mels=n_mels, n_fft=n_fft,
-        hop_length=hop_length, fmin=fmin, fmax=fmax
-    )
-    
-    # Convert to log scale (dB)
-    log_mel = librosa.power_to_db(mel, ref=np.max)
-    
-    # Normalize to [0, 1]
-    log_mel = (log_mel - log_mel.min()) / (log_mel.max() - log_mel.min() + 1e-8)
-    
-    return log_mel.astype(np.float32)
-
-def segment_audio(audio_path: str, window_sec: int = 5) -> list:
-    y, sr = librosa.load(audio_path, sr=32000)
-    window_samples = window_sec * sr
-    
-    segments = []
-    for start in range(0, len(y), window_samples):
-        chunk = y[start:start + window_samples]
-        if len(chunk) < window_samples:
-            chunk = np.pad(chunk, (0, window_samples - len(chunk)))
-        segments.append(chunk)
-    
-    return segments
+```viz
+{"type": "stats", "title": "The task in numbers", "items": [
+  {"v": "234", "l": "species: birds, frogs, insects, mammals and a reptile"},
+  {"v": "66", "l": "labelled one-minute soundscapes"},
+  {"v": "28", "l": "species with no single-species training clip"},
+  {"v": "90 min", "l": "CPU-only limit for inference"}]}
 ```
 
-## Model Architecture: EfficientNet + SED
+## Why It's Hard
 
-Following the consensus from BirdCLEF 2022–2025 winning solutions, we use **EfficientNet** backbones with **Sound Event Detection (SED)** attention pooling heads. This architecture has been the most reliable approach across years of competition:
+- **Two kinds of audio.** Most training clips feature one species up close. The test audio is noisy, continuous and full of overlapping calls.
+- **Very few labels.** We trained on the 59 soundscapes where every window is labelled, which gives 708 windows. Most of the 234 species never appear in them.
+- **Rare species count as much as common ones.** The metric, macro-averaged ROC-AUC, gives each species equal weight.
+- **No GPU at test time.** That rules out large ensembles.
 
-```python
-import torch
-import torch.nn as nn
-import timm
+## Our Approach
 
-class BirdCLEFModel(nn.Module):
-    def __init__(self, num_classes: int, backbone: str = "tf_efficientnet_b0_ns"):
-        super().__init__()
-        self.backbone = timm.create_model(backbone, pretrained=True, in_chans=1)
-        num_features = self.backbone.num_features
-        
-        # SED attention pooling head
-        self.attention = nn.Sequential(
-            nn.Linear(num_features, 256),
-            nn.Tanh(),
-            nn.Linear(256, 1)
-        )
-        self.classifier = nn.Linear(num_features, num_classes)
-    
-    def forward(self, x: torch.Tensor) -> dict:
-        # x: (B, 1, n_mels, time_steps)
-        # Extract frame-level features
-        features = self.backbone.forward_features(x)  # (B, T', C)
-        
-        # Attention pooling over time
-        attn_weights = torch.softmax(self.attention(features), dim=1)
-        pooled = (attn_weights * features).sum(dim=1)  # (B, C)
-        
-        # Classification
-        logits = self.classifier(pooled)
-        
-        return {
-            "logits": logits,
-            "framewise_logits": self.classifier(features),
-            "attention_weights": attn_weights
-        }
+With so few labels, we didn't train a large audio network from scratch. We started from public Kaggle notebooks built on **Perch v2**, Google's pretrained bird sound model, kept it frozen, and trained small models on top of its output.
+
+```viz
+{"type": "flow", "title": "From raw audio to 234 scores per window", "steps": [
+  {"t": "Embed", "d": "Frozen Perch v2 turns each 5-second window into 1,536 numbers"},
+  {"t": "Read in sequence", "d": "A small state space model looks across all 12 windows in a minute"},
+  {"t": "Probe", "d": "Small classifiers cover species with at least five examples"},
+  {"t": "Correct", "d": "A second model learns to fix the first pass"},
+  {"t": "Blend", "d": "Ranks are averaged with a public sound event detection model"}]}
 ```
 
-### Why EfficientNet Beats Transformers for BirdCLEF
+### Reading a Minute as a Sequence
 
-| Model Family | Competition Performance | Notes |
-|-------------|------------------------|-------|
-| EfficientNet-B0/B3/B4 | Top-5 in 2022–2025 | Fast, fits CPU budget easily |
-| RegNetY-008/016 | Top-5 in 2024–2025 | Strong ensemble diversity |
-| ViT / AST | Consistently underperforms | 2024 1st place: "ViTs worked significantly worse" |
-| eca_nfnet_l0 | 1st (2023), 2nd (2025) | Excellent generalization |
+A frog calling in one window is probably still calling in the next. Our main model, LightProtoSSM, uses that: it reads the 12 windows in both directions, and also knows the recording site and the hour of day.
 
-## Training Strategy: Iterative Pseudo-Labeling
-
-**Iterative pseudo-labeling** is the single most impactful technique in competitive bioacoustic classification. Every top-5 solution in both 2024 and 2025 used it — the 2025 1st place gained **+6.1 AUC points** from pseudo-labeling alone.
-
-The pipeline:
+Instead of a standard output layer, it keeps one learned **prototype** per species and scores each window by how close it lands. A learned weight per species then decides how much to trust that score and how much to trust Perch:
 
 ```python
-def iterative_pseudolabel_training(
-    model,
-    labeled_data,
-    unlabeled_soundscapes,
-    n_rounds: int = 3,
-    confidence_threshold: float = 0.5
-):
-    for round_idx in range(n_rounds):
-        print(f"=== Round {round_idx + 1} / {n_rounds} ===")
-        
-        # Step 1: Generate pseudo-labels on unlabeled soundscapes
-        pseudo_labels = []
-        model.eval()
-        with torch.no_grad():
-            for soundscape in unlabeled_soundscapes:
-                segments = segment_audio(soundscape)
-                for seg in segments:
-                    melspec = audio_to_melspec_from_array(seg)
-                    probs = torch.sigmoid(model(melspec)["logits"])
-                    
-                    # Apply PowerTransform for stable multi-round refinement
-                    probs = probs ** 0.5  # square root dampening
-                    
-                    confident_mask = probs > confidence_threshold
-                    if confident_mask.any():
-                        pseudo_labels.append({
-                            "audio": seg,
-                            "labels": probs * confident_mask.float(),
-                            "weight": 0.5  # down-weight pseudo-labels
-                        })
-        
-        # Step 2: Retrain on labeled + pseudo-labeled data
-        combined_data = labeled_data + pseudo_labels
-        train_one_epoch(model, combined_data)
+# Simplified from the model's forward pass
+h = F.normalize(h, dim=-1)                    # one vector per window
+p = F.normalize(self.prototypes, dim=-1)      # one vector per species
+similarity = h @ p.T * F.softplus(self.proto_temp) + self.class_bias
+
+alpha = torch.sigmoid(self.fusion_alpha)      # learned per species
+scores = alpha * similarity + (1 - alpha) * perch_logits
 ```
 
-### Data Augmentation
+### Helping Rare Species
 
-```python
-import albumentations as A
+A prototype averaged from two or three examples is mostly noise. For species with 2 to 19 positive windows, we blended pairs of real examples until each had 20, and used those to set the starting prototype. In our tests this made almost no difference.
 
-train_transforms = A.Compose([
-    A.HorizontalFlip(p=0.5),         # Time flip
-    A.CoarseDropout(                  # SpecAugment-style masking
-        max_holes=8, max_height=8,
-        max_width=20, fill_value=0, p=0.5
-    ),
-    A.GaussianNoise(var_limit=(0.01, 0.05), p=0.3),
-])
+## What the Scores Show
 
-def mixup(spec1, labels1, spec2, labels2, alpha: float = 0.4):
-    lam = np.random.beta(alpha, alpha)
-    mixed_spec = lam * spec1 + (1 - lam) * spec2
-    mixed_labels = lam * labels1 + (1 - lam) * labels2
-    return mixed_spec, mixed_labels
+We used 5-fold cross-validation with whole files held out, so no recording appeared in both training and validation.
+
+```viz
+{"type": "bars", "title": "Small models on top of Perch beat Perch alone", "sub": "Macro ROC-AUC on held-out files, without site, time or co-occurrence tables", "series": [{"name": "Macro ROC-AUC", "color": 1}], "max": 1, "digits": 3, "tickDigits": 1, "ticks": [0, 0.2, 0.4, 0.6, 0.8, 1], "rows": [
+  {"label": "Perch v2 alone", "v": [0.739]},
+  {"label": "Sequence model", "v": [0.838]},
+  {"label": "Small classifiers", "v": [0.877]},
+  {"label": "Both combined", "v": [0.887]}], "note": "Species with no positive window are left out, as the metric requires."}
 ```
 
-## Novel Contribution: Intra-Species Dialect Clustering
+The simple classifiers did more of the work than the sequence model. Combining the two added about one point.
 
-A key challenge in bird audio classification is **intra-species vocal variation**: the same species may sound dramatically different across geographic populations or subspecies. No prior top BirdCLEF solution has explicitly modeled this.
+### The Numbers I Don't Quote
 
-Our approach uses BirdNET embeddings to cluster training recordings within each species, then treats distinct dialects as separate training sub-categories:
+Our logs also hold scores above 0.95. They come from versions that use tables of which species appear at each site, at each hour, and together. We built those tables from **all** the labelled files, including the ones held out for validation, so the validation score had already seen part of the answer. The tables may well help, but these runs can't show by how much.
 
-```python
-from sklearn.cluster import KMeans
-from sklearn.preprocessing import StandardScaler
+The same caution applies to the second-pass correction and the final blend, which we only scored on files used for training. A fair test would rebuild every table inside each fold and hold out whole recording sites, not just files.
 
-def cluster_species_dialects(species_recordings: list,
-                              birdnet_model,
-                              n_clusters: int = 3) -> list:
-    # Extract BirdNET embeddings
-    embeddings = []
-    for recording in species_recordings:
-        emb = birdnet_model.embed(recording)
-        embeddings.append(emb)
-    
-    embeddings = np.array(embeddings)
-    scaled = StandardScaler().fit_transform(embeddings)
-    
-    # Cluster into dialect groups
-    kmeans = KMeans(n_clusters=n_clusters, random_state=42)
-    dialect_labels = kmeans.fit_predict(scaled)
-    
-    return dialect_labels
+## What We Built but Didn't Measure
 
-# Use dialect clusters for targeted oversampling of rare dialects
-```
+- **Pseudo-labelling:** training again on the model's own confident predictions for unlabelled audio.
+- **Dialect clustering:** grouping recordings within a species, in case one prototype blurs together distinct regional calls.
 
-## Efficient Inference: ONNX + OpenVINO
+Both are in our code, but we have no recorded result for either, so I make no claim that they help.
 
-The 90-minute CPU-only inference constraint requires careful optimization. The pipeline: PyTorch → ONNX → OpenVINO FP16 (30–45% speedup) or INT8 (additional 30–40% speedup).
+## What I'd Do Differently
 
-```python
-import torch.onnx
-from openvino.runtime import Core
-
-# Export to ONNX
-dummy_input = torch.randn(1, 1, 128, 157)
-torch.onnx.export(
-    model, dummy_input,
-    "birdclef_model.onnx",
-    input_names=["melspec"],
-    output_names=["logits"],
-    dynamic_axes={"melspec": {0: "batch"}}
-)
-
-# Convert to OpenVINO FP16
-ie = Core()
-model_ov = ie.read_model("birdclef_model.onnx")
-compiled = ie.compile_model(model_ov, "CPU")
-
-# ~2-3× faster than PyTorch CPU inference
-```
-
-## Evaluation Strategy
-
-Standard cross-validation on clean training data correlates poorly with soundscape performance. Our validation strategy:
-
-1. **5-fold stratified CV** on labeled training data (primary signal)
-2. **Synthetic soundscape validation**: mix focal recordings with real Pantanal background noise at varying SNR levels
-3. **Individual component ablation**: measure the AUC contribution of pseudo-labeling, augmentation, dialect clustering, and co-occurrence priors separately
-
-## Results
-
-The BirdCLEF+ 2026 competition ran through June 3, 2026. Our approach incorporated the core techniques proven across competition years, combined with the novel dialect clustering contribution. The iterative pseudo-labeling pipeline provided the largest gains, consistent with prior year results where this technique delivered 3–6 AUC points of improvement over baseline supervised training.
+1. **Build the fair validation first.** We tuned many settings against scores that were too generous.
+2. **Hold out recording sites.** The real question is whether the system works at a place it has never heard.
+3. **Test one idea at a time,** starting with pseudo-labelling, which past winning teams relied on.
 
 ## Team
 
-This project was a collaboration between:
-- Abhishek Bakshi
-- Evan Powell
-- Kavisca Kuruparanantha
-
-## Conclusion
-
-Wildlife bioacoustics is a domain where ML can have direct conservation impact — automating what would otherwise require thousands of hours of expert listening. The BirdCLEF competition framework has driven rapid methodological progress: the combination of EfficientNet SED backbones, iterative pseudo-labeling, and efficient ONNX inference has become the established recipe.
-
-Our novel contribution — explicit intra-species dialect modeling through embedding-based clustering — addresses a gap in the existing literature. The hypothesis is that reducing within-class variance through dialect sub-grouping will improve macro-AUC on rare species, where the model currently conflates acoustically distinct populations under a single label.
+Abhishek Bakshi, Evan Powell and Kavisca Kuruparanantha.
 
 ## References
 
-1. Babych, O. (2025). "BirdCLEF 2025 1st Place Solution: Multi-Iterative Noisy Student." Kaggle.
-2. Sydorskyi, T., & Gonçalves, R. (2025). "BirdCLEF 2025 2nd Place Solution." Kaggle.
-3. Kahl, S., et al. (2021). "BirdNET: A deep learning solution for avian diversity monitoring." Ecological Informatics, 61, 101236.
-4. Heinrich, R., et al. (2024). "AudioProtoPNet: An interpretable deep learning model for bird sound classification." ICASSP.
-5. Xie, Q., et al. (2020). "Self-training with Noisy Student improves ImageNet classification." CVPR.
-6. Tan, M., & Le, Q. V. (2019). "EfficientNet: Rethinking model scaling for convolutional neural networks." ICML.
+1. Ghani, B., et al. (2023). "Global birdsong embeddings enable superior transfer learning for bioacoustic classification." Scientific Reports, 13, 22876.
+2. Gu, A., & Dao, T. (2023). "Mamba: Linear-Time Sequence Modeling with Selective State Spaces." arXiv:2312.00752.
+3. Arrants, T. (2026). "BirdCLEF 2026: Distilled SED public." Kaggle Notebook.

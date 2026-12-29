@@ -169,7 +169,7 @@ class ExperienceDial {
                     this.updateTimelineLayout(true);
                     return;
                 }
-                this.travelToYear(year);
+                this.travelToYear(year, 1000);
             });
         });
     }
@@ -215,7 +215,7 @@ class ExperienceDial {
         this.travelToYear(this.yearsWithContent[nextIndex]);
     }
 
-    travelToYear(year) {
+    travelToYear(year, duration = 10000) {
         const targetIndex = this.yearsWithContent.indexOf(year);
         if (targetIndex < 0) return;
 
@@ -225,7 +225,6 @@ class ExperienceDial {
             : 0;
         const startProgress = this.rocketProgress;
         const startTime = performance.now();
-        const duration = 10000;
 
         const animate = now => {
             const elapsed = Math.min((now - startTime) / duration, 1);
@@ -452,17 +451,17 @@ class ExperienceDial {
                     description: `<ul><li>Identified and removed bots from survey responses through a hybrid manual and ML-based review pipeline across 620 survey response and metadata variables.</li><li>Applied CatBoost, KNN, and HDBSCAN to classify responses as human or bot-generated, handling both feature-based and density-based signals.</li></ul>`
                 },
                 {
-                    title: "MS in Data Science — Spring 2026",
+                    title: "MS in Data Science — 2026",
                     company: "New York University (NYU)",
-                    period: "January 2026 - May 2026",
-                    description: `<ul><li><strong>Computational Cognitive Modelling</strong>: Replicated Dezfouli et al. adversarial RL framework and extended it with TinyRNN phase portrait analysis, revealing attractor inversion as the geometric mechanism behind adversarial manipulation of human decision-making.</li><li><strong>Machine Learning</strong>: Competed in BirdCLEF+ 2026 — multi-label wildlife species identification from Pantanal soundscapes using EfficientNet SED backbones and iterative pseudo-labeling.</li><li><strong>Build with Google AI Hackathon</strong>: Built NYC StreetFix — a multimodal AI agent powered by Gemini 2.5 Flash for automated 311 complaint filing across 17 languages via photo, voice, or text.</li></ul>`
+                    period: "January 2026 - December 2026",
+                    description: `<ul><li><strong>Capstone</strong>: Testing whether video models such as V-JEPA 2 share human intuitions about physics, by measuring their surprise at 1,000 rendered clips. <a href="article.html?article=articles/capstone-intuitive-physics.md">Read more</a>.</li><li><strong>LanguageHighway</strong>: Tested whether a related language helps Qwen3-8B move from a low-resource language to English. Across 13 language pairs, no bridge clearly beat going straight to English.</li><li><strong>Computational Cognitive Modelling</strong>: Replicated Dezfouli et al. adversarial RL framework and extended it with TinyRNN phase portrait analysis, which showed the adversary flipping the stable preferences of models fitted to human choices.</li><li><strong>Machine Learning</strong>: Competed in BirdCLEF+ 2026 — identifying 234 species in Pantanal soundscapes with small sequence models built on Google’s Perch v2.</li><li><strong>Build with Google AI Hackathon</strong>: Built NYC StreetFix — a multimodal AI agent powered by Gemini 2.5 Flash for automated 311 complaint filing across 17 languages via photo, voice, or text.</li><li><strong>Section Leader, Causal Inference</strong> (Sep - Dec 2026): Led weekly labs and office hours, and co-prepared the <a href="https://github.com/Boxxxi/CausalInferenceLab" target="_blank" rel="noopener noreferrer">Python lab notebooks</a>.</li></ul>`
                 }
             ],
             2025: {
                 title: "MS in Data Science — Fall 2025",
                 company: "New York University (NYU)",
-                period: "August 2025 - Present",
-                description: `<ul><li>Pursuing Master of Science in Data Science with Industry concentration.</li><li><strong>Computer Vision</strong>: Built PhysVideoGenerator — a physics-aware text-to-video framework extending the Latte Latent Diffusion Transformer with physics-informed training objectives, evaluated using FID, SSIM, PSNR, and LPIPS.</li><li>Focusing on advanced machine learning, statistical modeling, and data engineering.</li></ul>`
+                period: "August 2025 - December 2025",
+                description: `<ul><li>Pursuing Master of Science in Data Science with Industry concentration.</li><li><strong>Computer Vision</strong>: Built PhysVideoGenerator — a physics-aware text-to-video framework that guides the Latte Latent Diffusion Transformer with predicted V-JEPA 2 features. Published as an <a href="https://arxiv.org/abs/2601.03665v1" target="_blank" rel="noopener noreferrer">arXiv preprint</a>.</li><li>Focusing on advanced machine learning, statistical modeling, and data engineering.</li></ul>`
             },
             2024: {
                 title: "Data Scientist II",
@@ -473,11 +472,11 @@ class ExperienceDial {
             2021: {
                 title: "Data Scientist",
                 company: "FinBox.in",
-                period: "August 2021 - August 2024",
+                period: "August 2021 - July 2024",
                 description: `<ul><li>Led the redevelopment of DeviceConnect V2, improving predictor accuracy, configurability, and interpretability, while reducing maintenance costs by 40%.</li><li>Integrated 1,500+ alternative data features (BNPL, UPI, tax, investments, spending patterns) to refine credit behavior analysis, improving model performance by 4%.</li><li>Designed ML-based credit scoring models with an AUC of 74%, delivering the best-performing score across multiple lending portfolios for 2.5 years.</li><li>Optimized scoring API for 20+ models, cutting deployment time by 67% and reducing data product latency by 30%.</li><li>Developed early warning risk scores for FinBox CollectX, increasing successful client collections from 5% to 15%.</li><li>Automated workflows with Risk-Airflow & GitHub Actions, reducing product runtime by 30%.</li></ul>`
             },
             2020: {
-                title: "Quant Analyst Intern",
+                title: "Risk Analyst Intern",
                 company: "J.P. Morgan Services Pvt Ltd, Mumbai",
                 period: "May 2020 - July 2020",
                 description: `<ul><li>Analyzed trades responsible for outlier risks, designing a ranking metric that reduced portfolio risk by 2%.</li><li>Validated & fixed discrepancies in automated risk reports, improving accuracy by 43%.</li></ul>`
@@ -486,7 +485,7 @@ class ExperienceDial {
                 {
                     title: "Data Science Intern",
                     company: "Octro.inc",
-                    period: "May 2019 - June 2019",
+                    period: "May 2019 - July 2019",
                     description: `<ul><li>Built a probabilistic collusion detection algorithm for online card games, correctly identifying 83% of colluding players.</li><li>Implemented TrueSkill ranking to detect match-fixing across different win-rate groups.</li></ul>`
                 },
                 {
@@ -1286,19 +1285,14 @@ document.addEventListener('DOMContentLoaded', function() {
     const achievementCards = document.querySelectorAll('.achievement-card');
     
     achievementCards.forEach(card => {
-        card.addEventListener('click', function() {
-            this.classList.toggle('flipped');
-        });
-        
-        // Touch events for mobile
-        card.addEventListener('touchstart', function(e) {
-            e.preventDefault();
+        card.addEventListener('click', function(e) {
+            if (e.target.closest('a')) return;
             this.classList.toggle('flipped');
         });
         
         // Keyboard accessibility
         card.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter' || e.key === ' ') {
+            if (e.target === this && (e.key === 'Enter' || e.key === ' ')) {
                 e.preventDefault();
                 this.classList.toggle('flipped');
             }
