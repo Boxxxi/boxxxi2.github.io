@@ -21,27 +21,13 @@ My solution, Auto-RegexIfy, takes a systematic approach to SMS standardization a
 
 ### System Architecture
 
-The system works through a multi-stage pipeline:
-
-1. **Preprocessing and Normalization**
-   - Text cleaning (lowercasing, stripping whitespace)
-   - Basic normalization (standardizing formats)
-   - Preparing text for pattern matching
-
-2. **Standardization with Keyword Replacement**
-   - Using a dictionary of common patterns to replace variations with standardized keywords
-   - Converting specific entities (dates, times, amounts) to standardized formats
-   - Replacing entity variations with generalized placeholders
-
-3. **Pattern Generation**
-   - Generating regex patterns based on the standardized structure
-   - Replacing standardized keywords with capturing regex patterns
-   - Optimizing patterns for accuracy and performance
-
-4. **Entity Extraction**
-   - Applying optimized patterns to extract structured data
-   - Validating and formatting extracted entities
-   - Labeling entities based on their context
+```viz
+{"type": "flow", "title": "Raw SMS in, labelled entities out", "steps": [
+  {"t": "Normalize", "d": "Lowercase, strip whitespace and standardize formats"},
+  {"t": "Standardize", "d": "Swap known variations, dates and amounts for keywords and placeholders"},
+  {"t": "Generate patterns", "d": "Turn the keywords into capturing regex, then tune for speed and accuracy"},
+  {"t": "Extract", "d": "Apply the patterns, validate the values and label them by context"}]}
+```
 
 ### Technical Implementation
 
@@ -171,14 +157,16 @@ This pattern can now be used to extract structured information from similar SMS 
 
 ## Results and Performance
 
-The Auto-RegexIfy system achieved impressive results:
+```viz
+{"type": "stats", "title": "Results at a glance", "items": [
+  {"v": "99.4%", "l": "resolved, data older methods had extracted"},
+  {"v": "97%", "l": "resolved, data they had missed"},
+  {"v": "93%", "l": "entity extraction accuracy"},
+  {"v": "80%", "l": "less time to write new patterns"},
+  {"v": "75%", "l": "better handling of edge cases"}]}
+```
 
-- **99.4% resolution rate** on data previously extracted by traditional methods
-- **97% resolution rate** on previously unextracted data
-- **93% accuracy** in entity extraction across diverse SMS formats
-- **80% reduction** in the time required to develop new extraction patterns
-- **75% improvement** in handling edge cases and variations
-- Successfully processed messages in multiple languages and scripts
+It also processed messages in multiple languages and scripts.
 
 ### Deduplication Benefits
 

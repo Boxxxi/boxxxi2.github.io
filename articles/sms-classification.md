@@ -30,33 +30,14 @@ My solution implements a hierarchical deep learning architecture that leverages 
 
 ### System Architecture
 
-The system employs a multi-stage classification pipeline:
-
-1. **Text Preprocessing**
-   - Tokenization and normalization
-   - Entity replacement with standardized tokens (leveraging Auto-RegexIfy output)
-   - Sequence padding and truncation
-
-2. **Embedding Layer**
-   - FastText embeddings pre-trained on a large corpus of SMS messages
-   - Fine-tuned during model training to capture domain-specific semantics
-   - Out-of-vocabulary handling for rare or new terms
-
-3. **Sequential Modeling**
-   - Bidirectional LSTM layers to capture contextual information
-   - Attention mechanisms to focus on the most relevant parts of the message
-   - Dropout layers to prevent overfitting
-
-4. **Hierarchical Classification**
-   - Primary classifier for message type
-   - Conditional classifiers for account type based on message type
-   - Specialized classifiers for subtypes based on message and account types
-   - Entity extraction validation based on classification results
-
-5. **Reinforcement Learning Optimization**
-   - Reward function based on classification accuracy across all dimensions
-   - Policy gradient methods to optimize the decision pathway
-   - Exploration-exploitation balance to discover optimal classification strategies
+```viz
+{"type": "flow", "title": "Five stages, from message text to a full category path", "steps": [
+  {"t": "Preprocess", "d": "Tokenize, swap entities for Auto-RegexIfy tokens, pad"},
+  {"t": "Embed", "d": "FastText vectors pre-trained on SMS and fine-tuned"},
+  {"t": "Model", "d": "BiLSTM layers with attention and dropout"},
+  {"t": "Classify", "d": "Message type first, then account type, then subtype"},
+  {"t": "Optimize", "d": "Policy gradients reward accuracy across all levels"}]}
+```
 
 ### Technical Implementation
 
@@ -162,20 +143,22 @@ class ClassificationAgent:
 
 ## Results and Performance
 
-The Multi-Category SMS Classification system achieved exceptional results:
-
-- **98%+ accuracy** across tasks: SMS type and subtype, account type and subtype, transaction type and transaction channel
-- **1M+ standardized SMS messages** used for training
-- **Real-time classification** with an average processing time of 15ms per message
+```viz
+{"type": "stats", "title": "Results at a glance", "items": [
+  {"v": "98%+", "l": "accuracy across type, subtype, account and channel tasks"},
+  {"v": "1M+", "l": "standardized messages used for training"},
+  {"v": "15 ms", "l": "average time per message"}]}
+```
 
 ### Performance Comparison
 
-| Method | Processing Time | Memory Usage |
-|--------|----------------|--------------|
-| Traditional ML (Random Forest) | 25ms | Low |
-| CNN-based Classification | 22ms | Medium |
-| LSTM without Hierarchy | 30ms | High |
-| **Our Hierarchical LSTM** | **15ms** | **Medium** |
+```viz
+{"type": "bars", "title": "The hierarchical LSTM is the fastest of the four", "sub": "Average processing time per message. Memory use in brackets.", "measure": "Time", "unit": " ms", "max": 32, "ticks": [0, 10, 20, 30], "focus": true, "rows": [
+  {"label": "Hierarchical LSTM, ours (medium)", "v": 15, "focus": true},
+  {"label": "CNN (medium)", "v": 22},
+  {"label": "Random forest (low)", "v": 25},
+  {"label": "Flat LSTM (high)", "v": 30}]}
+```
 
 ### Case Study: Financial SMS
 
@@ -190,10 +173,13 @@ The system was particularly effective for financial SMS messages, where it could
 
 The classification system was deployed as a scalable, serverless architecture:
 
-1. **API Layer**: FastAPI-based REST endpoints for real-time classification
-2. **Processing Layer**: AWS Lambda functions for stateless processing
-3. **Monitoring Layer**: CloudWatch metrics and alerts for system health
-4. **Feedback Loop**: User feedback collection for continuous improvement
+```viz
+{"type": "flow", "title": "Deployed serverless on AWS", "steps": [
+  {"t": "API", "d": "FastAPI REST endpoints"},
+  {"t": "Processing", "d": "Stateless AWS Lambda functions"},
+  {"t": "Monitoring", "d": "CloudWatch metrics and alerts"},
+  {"t": "Feedback", "d": "User feedback collected to improve the model"}]}
+```
 
 ```python
 # Example: FastAPI endpoint for classification

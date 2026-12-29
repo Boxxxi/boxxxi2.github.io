@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 480" role="img" aria-label="A dropped ball: one path bounces as expected, the other stops dead">
+<defs><radialGradient id="g" cx="50%" cy="55%" r="70%"><stop offset="0" stop-color="#12283a"/><stop offset="1" stop-color="#070a12"/></radialGradient>
+<linearGradient id="l" x1="0" x2="1"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".55" stop-color="#7dd3fc"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+<radialGradient id="b" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#d9fff0"/><stop offset=".45" stop-color="#6ee7b7"/><stop offset="1" stop-color="#0f5a47"/></radialGradient>
+<radialGradient id="v" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#efe8ff"/><stop offset=".45" stop-color="#a78bfa"/><stop offset="1" stop-color="#3b2a78"/></radialGradient></defs>
+<rect width="1120" height="480" fill="url(#g)"/>
+<g stroke="#7dd3fc" stroke-opacity=".08"><path d="M0 120H1120M0 240H1120M0 360H1120M160 0V480M320 0V480M480 0V480M640 0V480M800 0V480M960 0V480"/></g>
+<path d="M150 376H970" stroke="#7dd3fc" stroke-opacity=".45" stroke-width="2"/>
+<path d="M236 158C312 164 378 236 400 342C450 150 560 118 610 176C660 232 680 300 692 342C730 236 800 214 840 270C858 296 868 322 874 342" fill="none" stroke="url(#l)" stroke-width="4" stroke-dasharray="3 13" stroke-linecap="round"/>
+<g fill="url(#b)"><circle cx="236" cy="158" r="32"/><circle cx="334" cy="204" r="32" opacity=".45"/><circle cx="560" cy="142" r="32" opacity=".75"/><circle cx="800" cy="236" r="32"/></g>
+<circle cx="400" cy="342" r="32" fill="url(#v)"/><circle cx="400" cy="342" r="47" fill="none" stroke="#a78bfa" stroke-opacity=".7" stroke-width="2"/><circle cx="400" cy="342" r="62" fill="none" stroke="#a78bfa" stroke-opacity=".3" stroke-width="2"/>
+<g font-family="Menlo,Consolas,monospace" font-size="19" text-anchor="middle" fill="#a9b8c9"><text x="800" y="180">expected</text><text x="400" y="430">surprise</text></g>
+</svg>

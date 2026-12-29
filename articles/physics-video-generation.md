@@ -23,13 +23,13 @@ PhysVideoGenerator builds on **Latte** (Latent Diffusion Transformer), a 3D Diff
 
 ### Key Components
 
-| Component | Model / Architecture | Role |
-|-----------|---------------------|------|
-| VAE Encoder/Decoder | Latte-1 VAE | Compress/reconstruct video frames |
-| Text Encoder | T5-XXL (4096-dim) | Condition generation on text |
-| Diffusion Backbone | Latte Transformer (28 layers) | Denoise latent video |
-| Physics Module | PredictorP + V-JEPA 2 features | Predict physics tokens that guide the backbone |
-| Scheduler | DDIM (1000 train / 50 inference steps) | Control diffusion process |
+```viz
+{"type": "orbit", "title": "Four modules around a Latte transformer", "sub": "The backbone has 28 layers and denoises the latent video.", "sun": "LATTE", "items": [
+  {"t": "Latte-1 VAE", "d": "Compresses frames to latents and back"},
+  {"t": "T5-XXL text encoder", "d": "4096-dim text conditioning"},
+  {"t": "PredictorP + V-JEPA 2 features", "d": "Predicts physics tokens that guide the backbone"},
+  {"t": "DDIM scheduler", "d": "1,000 training steps, 50 at inference"}]}
+```
 
 ### Latte Transformer Configuration
 
@@ -50,9 +50,12 @@ video_length = 16            # Number of frames
 
 The core idea is to borrow physical understanding from **V-JEPA 2**, a pretrained video model, rather than run a full physics simulator, which would be prohibitively expensive during training.
 
-1. **Extract targets.** V-JEPA 2 encodes each training video into a set of feature tokens.
-2. **Predict them.** A small network, **PredictorP**, learns to predict those tokens from the noisy video latents, the text embedding and the diffusion timestep.
-3. **Inject them.** The predicted tokens feed Latte's temporal blocks through a dedicated cross-attention layer.
+```viz
+{"type": "flow", "title": "How a physics signal reaches the generator", "steps": [
+  {"t": "Extract targets", "d": "V-JEPA 2 turns each training video into feature tokens"},
+  {"t": "Predict them", "d": "PredictorP learns those tokens from noisy latents, text and the timestep"},
+  {"t": "Inject them", "d": "A new cross-attention layer feeds them to Latte’s temporal blocks"}]}
+```
 
 PredictorP and the new cross-attention layers train together while the rest of Latte stays frozen. The objective adds two mean-squared-error terms:
 

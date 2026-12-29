@@ -22,28 +22,13 @@ My solution combines the strengths of regex-based extraction (from Auto-RegexIfy
 
 ### System Architecture
 
-The system works through a multi-stage pipeline:
-
-1. **Initial Entity Extraction**
-   - Using Auto-RegexIfy to extract potential entities
-   - Standardizing entity formats
-   - Preparing data for LLM processing
-
-2. **SMS Categorization**
-   - Leveraging the Multi-Category SMS Classification system
-   - Determining message type and context
-   - Providing additional context for entity labeling
-
-3. **LLM Processing**
-   - Feeding extracted entities and message context to Gemini 2.5 Flash
-   - Analyzing entity importance and relationships
-   - Generating appropriate labels for important entities
-   - Filtering out irrelevant entities
-
-4. **Structured Output Generation**
-   - Creating standardized JSON output
-   - Maintaining entity relationships
-   - Preserving original message context
+```viz
+{"type": "flow", "title": "Regex finds the entities, the LLM decides which ones matter", "steps": [
+  {"t": "Extract", "d": "Auto-RegexIfy finds candidate entities and standardizes them"},
+  {"t": "Categorize", "d": "The SMS classifier adds message type and context"},
+  {"t": "Label", "d": "Gemini 2.5 Flash labels the important entities and drops the rest"},
+  {"t": "Structure", "d": "Standardized JSON that keeps relationships and context"}]}
+```
 
 ### Technical Implementation
 
@@ -158,13 +143,15 @@ Your FASTag for NL01G4829 is credited with Rs.500.00 on 22-02-2025 06:59:49 via 
 
 ## Results and Performance
 
-The Entity Label LLM system achieved impressive results:
+```viz
+{"type": "stats", "title": "Results at a glance", "items": [
+  {"v": "95%", "l": "accuracy on important entities"},
+  {"v": "90%", "l": "label consistency across message types"},
+  {"v": "85%", "l": "less irrelevant entity noise"},
+  {"v": "80%", "l": "better grasp of entity relationships"}]}
+```
 
-- **95% accuracy** in identifying important financial entities
-- **90% consistency** in entity labeling across different message types
-- **85% reduction** in irrelevant entity noise
-- **80% improvement** in understanding entity relationships
-- Successfully processed messages from multiple financial institutions
+The system processed messages from multiple financial institutions.
 
 ### Financial Behavior Analysis Benefits
 

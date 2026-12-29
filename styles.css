@@ -1320,6 +1320,10 @@ h1, h2, h3, h4 {
     position: relative;
 }
 
+.publication-card + .publication-card {
+    margin-top: 1.75rem;
+}
+
 .publication-card {
     max-width: 860px;
     margin: 0 auto;
@@ -3664,26 +3668,6 @@ button:focus-visible {
     .mission-timeline-shell.timeline-card-below .mission-card-below {
         top: 150px;
         bottom: auto;
-    }
-}
-
-@media (min-width: 769px) {
-    .mission-card.experience-content.mission-card-wide {
-        left: 0;
-        width: 100%;
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 2.5rem;
-        row-gap: 0.5rem;
-        align-items: start;
-    }
-
-    .mission-card-wide .experience-separator {
-        display: none;
-    }
-
-    .mission-card-wide .experience-item:last-child:nth-child(4n + 1) {
-        grid-column: 1 / -1;
     }
 }
 

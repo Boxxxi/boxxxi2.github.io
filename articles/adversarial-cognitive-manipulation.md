@@ -11,11 +11,12 @@ This project, completed as part of NYU's Computational Cognitive Modeling course
 
 ## Background: The Dezfouli et al. Framework
 
-The adversarial pipeline operates in three stages:
-
-1. **Fit a learner model** — Train a GRU-based RNN on human behavioral sequences to predict human decisions
-2. **Train an adversary** — Use RL to find the sequence of environmental rewards that steers the GRU toward a target behavior
-3. **Transfer to real humans** — Deploy the adversary against actual human participants
+```viz
+{"type": "flow", "title": "From a model of people to steering people", "steps": [
+  {"t": "Fit a learner", "d": "A GRU-based RNN learns to predict human decisions from behaviour"},
+  {"t": "Train an adversary", "d": "RL finds the rewards that steer the GRU toward a target behaviour"},
+  {"t": "Transfer to humans", "d": "The adversary runs against real participants"}]}
+```
 
 The hypothesis is that if the GRU accurately models human cognition, adversarial strategies that work against the GRU will also work against real humans.
 
@@ -220,6 +221,13 @@ def find_fixed_points(model, condition, n_init=100):
 
 The phase portrait analysis revealed the adversarial mechanism with quantitative precision:
 
+```viz
+{"type": "range", "title": "Under the adversary, preferences flip sign", "sub": "Decision logit L at the attractor. Its sign says which option is preferred.", "min": -4, "max": 2.5, "ticks": [-4, -3, -2, -1, 0, 1, 2], "signed": true, "digits": 2, "labels": true, "arrow": true, "axis": "Decision logit L", "series": [{"name": "Random rewards", "color": "muted"},
+  {"name": "Adversarial rewards", "color": 2}], "rows": [
+  {"label": "2-arm bandit", "v": [-0.24, 1.11]},
+  {"label": "Go/No-Go, no-go cue", "v": [-2.81, 1.32]}]}
+```
+
 | Finding | Random Condition | Adversarial Condition | p-value |
 |---------|----------------|-----------------------|---------|
 | Bandit arm0/R=0 fixed point | −0.24 | **+1.11** (full sign inversion) | < 0.001 |
@@ -232,13 +240,21 @@ The phase portrait analysis revealed the adversarial mechanism with quantitative
 
 ### Replication Results (vs. Dezfouli et al.)
 
-| Metric | Our Result | Paper | Assessment |
-|--------|-----------|-------|-----------|
-| Bandit human bias (n=157) | 0.700 | 0.70 | Exact match |
-| Bandit simulation bias | 0.792 | 0.764 | Close |
-| GoNogo random errors (n=262) | 8.78 | ~9.5 | Close |
-| GoNogo adversary errors (n=245) | 14.38 | ~11.7 | Higher (data coverage) |
-| TinyRNN vs GRU adversarial strength | 94% (0.752 vs 0.800) | — | Novel |
+```viz
+{"type": "bars", "title": "The bandit result replicates", "sub": "Average bias toward the adversary’s target arm", "series": [{"name": "Our replication", "color": 1},
+  {"name": "Original paper", "color": "muted"}], "max": 1, "digits": 3, "tickDigits": 1, "ticks": [0, 0.2, 0.4, 0.6, 0.8, 1], "rows": [
+  {"label": "Humans (n = 157)", "v": [0.7, 0.7]},
+  {"label": "Simulation", "v": [0.792, 0.764]}]}
+```
+
+```viz
+{"type": "bars", "title": "Go/No-Go: the adversary’s effect is larger in our data", "sub": "Average errors per participant", "series": [{"name": "Our replication", "color": 1},
+  {"name": "Original paper", "color": "muted"}], "max": 17, "digits": 1, "tickDigits": 0, "ticks": [0, 5, 10, 15], "rows": [
+  {"label": "Random (n = 262)", "v": [8.78, 9.5], "approx": true},
+  {"label": "Adversary (n = 245)", "v": [14.38, 11.7], "approx": true}], "note": "The paper’s values are approximate. The gap in the adversary row likely comes from data coverage."}
+```
+
+The adversary trained against the tiny model keeps **94%** of the strength of the one trained against the full GRU (0.752 vs 0.800).
 
 ## Resistance to Adversarial Manipulation
 

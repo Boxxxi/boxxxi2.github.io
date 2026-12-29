@@ -131,7 +131,8 @@
         if (card.querySelector('.mission-id')) return;
         const missionId = document.createElement('span');
         missionId.className = 'mission-id';
-        missionId.textContent = `MISSION ${String(index + 1).padStart(2, '0')} · ARCHIVED`;
+        const ongoing = /present/i.test(card.querySelector('.project-date')?.textContent || '');
+        missionId.textContent = `MISSION ${String(index + 1).padStart(2, '0')} · ${ongoing ? 'ACTIVE' : 'ARCHIVED'}`;
         card.appendChild(missionId);
     });
 

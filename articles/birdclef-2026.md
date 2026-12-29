@@ -20,6 +20,14 @@ Key difficulties include:
 
 ## Data and Competition Setup
 
+```viz
+{"type": "stats", "title": "The competition in numbers", "items": [
+  {"v": "650+", "l": "bird species in the region"},
+  {"v": "~1,000", "l": "acoustic recorders in the field"},
+  {"v": "5 s", "l": "audio window per prediction"},
+  {"v": "90 min", "l": "CPU-only limit for inference"}]}
+```
+
 | Aspect | Details |
 |--------|---------|
 | Competition | BirdCLEF+ 2026 (Kaggle, $50,000 prize pool) |
@@ -131,7 +139,13 @@ class BirdCLEFModel(nn.Module):
 
 **Iterative pseudo-labeling** is the single most impactful technique in competitive bioacoustic classification. Every top-5 solution in both 2024 and 2025 used it — the 2025 1st place gained **+6.1 AUC points** from pseudo-labeling alone.
 
-The pipeline:
+```viz
+{"type": "flow", "title": "Three rounds of teaching the model with its own labels", "steps": [
+  {"t": "Predict", "d": "Score every segment of the unlabeled soundscapes"},
+  {"t": "Dampen", "d": "Square-root the probabilities so rounds stay stable"},
+  {"t": "Filter", "d": "Keep segments above 0.5 confidence, at half weight"},
+  {"t": "Retrain", "d": "Train on labeled plus pseudo-labeled data, then repeat"}]}
+```
 
 ```python
 def iterative_pseudolabel_training(
@@ -224,7 +238,15 @@ def cluster_species_dialects(species_recordings: list,
 
 ## Efficient Inference: ONNX + OpenVINO
 
-The 90-minute CPU-only inference constraint requires careful optimization. The pipeline: PyTorch → ONNX → OpenVINO FP16 (30–45% speedup) or INT8 (additional 30–40% speedup).
+The 90-minute CPU-only inference constraint requires careful optimization.
+
+```viz
+{"type": "flow", "title": "Shrinking the model to fit a CPU", "steps": [
+  {"t": "PyTorch", "d": "Trained model"},
+  {"t": "ONNX", "d": "Portable graph"},
+  {"t": "OpenVINO FP16", "d": "30–45% faster"},
+  {"t": "INT8", "d": "Optional, a further 30–40% faster"}]}
+```
 
 ```python
 import torch.onnx
